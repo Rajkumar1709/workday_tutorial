@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workday HCM from zero</title>
+<meta name="claude:search" content="A beginner course in Workday HCM and integrations, in nine levels that start from zero and get harder step by step. Each lesson shows one idea per screen with an everyday example, animated diagrams, small simulators and a check question, following a four-week bootcamp schedule with a sample company.">
+<style>
+/* layout: home path of 9 levels; lesson player shows one card at a time */
+:root{--bg:#f4f7fb;--card:#fff;--ink:#14233c;--mut:#566580;--line:#d5deea;--acc:#0b63ce;--soft:#e4effd;--sun:#b45309;--sunsoft:#fdf0dc;--ok:#157347;--oksoft:#dff3e8;--bad:#b42318;--badsoft:#fde7e5;--head:'Bricolage Grotesque',system-ui,sans-serif;--body:'Source Sans 3',system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1625;--card:#162136;--ink:#e8eefb;--mut:#a3b1cc;--line:#2b3a57;--acc:#74b0ff;--soft:#1b3052;--sun:#f5b453;--sunsoft:#3a2c14;--ok:#6fd6a0;--oksoft:#143626;--bad:#ff9a90;--badsoft:#43201f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1625;--card:#162136;--ink:#e8eefb;--mut:#a3b1cc;--line:#2b3a57;--acc:#74b0ff;--soft:#1b3052;--sun:#f5b453;--sunsoft:#3a2c14;--ok:#6fd6a0;--oksoft:#143626;--bad:#ff9a90;--badsoft:#43201f;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 var(--body)}
+h1,h2,h3{font-family:var(--head);line-height:1.2;text-wrap:balance}
+.wrap{max-width:760px;margin:auto;padding:0 18px}code{font:.9em ui-monospace,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:5px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<style>
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:7px 14px;cursor:pointer}
+button:hover{border-color:var(--acc)}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.on,button.pri{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:700}
+select,input[type=text],input[type=search]{font:inherit;font-size:.95rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.out{background:var(--soft);border-radius:8px;padding:10px 14px;margin:8px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;align-items:center}
+.tw{overflow-x:auto;margin:10px 0}table{border-collapse:collapse;width:100%;background:var(--card);font-size:.95rem}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--soft)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+pre.code{background:#0f1b2e;color:#dbe7ff;border-radius:10px;padding:12px 14px;overflow-x:auto;font:13.5px/1.55 ui-monospace,Consolas,monospace;margin:10px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:6px 0}summary{cursor:pointer;font-weight:600}
+.fade{animation:rise .4s ease-out}@keyframes rise{from{opacity:.3;transform:translateY(8px)}}
+label.task{display:flex;gap:10px;align-items:flex-start;margin:7px 0}label.task input{width:18px;height:18px;margin-top:5px;flex:none}
+</style>
+
+<style>
+.top h1{font-size:2.1rem;margin:26px 0 4px}.top p{color:var(--mut);margin:0 0 10px}
+.pbar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:6px 0 4px}.pbar i{display:block;height:100%;background:var(--ok);transition:width .7s}
+.cont{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card);border:2px solid var(--acc);border-radius:14px;padding:14px 16px;margin:16px 0}
+.cont b{font-size:1.1rem}.cont small{color:var(--mut);display:block}
+.lvl{position:relative;padding-left:46px;margin:0}
+.lvl::before{content:"";position:absolute;left:17px;top:44px;bottom:-6px;width:3px;background:var(--line)}
+.lvl:last-child::before{display:none}
+.lnum{position:absolute;left:0;top:14px;width:37px;height:37px;border-radius:50%;background:var(--card);border:3px solid var(--line);display:grid;place-items:center;font:800 1rem var(--head)}
+.lvl.done .lnum{background:var(--ok);border-color:var(--ok);color:var(--bg)}.lvl.now .lnum{border-color:var(--acc);color:var(--acc)}
+.lhead{padding-top:14px}.lhead h2{margin:0;font-size:1.25rem}.lmeta{color:var(--mut);font-size:.92rem}
+.diff{display:inline-flex;gap:3px;vertical-align:middle;margin-left:6px}.diff i{width:9px;height:9px;border-radius:2px;background:var(--line)}.diff i.f{background:var(--sun)}
+.lessons{display:grid;gap:6px;margin:10px 0 22px}
+.lessons button{display:flex;gap:10px;align-items:center;text-align:left;width:100%}
+.lessons .ic{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:700}
+.lessons .done .ic{background:var(--ok);border-color:var(--ok);color:var(--bg)}.lessons .next{border-color:var(--acc);border-width:2px}.lessons .next .ic{border-color:var(--acc);color:var(--acc)}
+.lessons .dt{margin-left:auto;color:var(--mut);font-size:.85rem;white-space:nowrap}
+.note{background:var(--sunsoft);border-left:4px solid var(--sun);border-radius:0 10px 10px 0;padding:10px 16px;margin:14px 0}
+</style>
+<div id="home" class="wrap">
+<div class="top"><h1>Workday HCM from zero</h1><p>A beginner course in 9 levels. Each lesson is a few short screens. Start at Level 1 and go in order: every level uses what the earlier ones taught.</p>
+<div class="pbar" aria-hidden="true"><i id="pf" style="width:0"></i></div><p id="pt">0 lessons done</p></div>
+<div class="cont"><div><small id="cl">Start here</small><b id="ct">Level 1 · What HR does</b></div><button class="pri" id="cgo">Start</button></div>
+<div class="row"><button id="wordsBtn">My words</button></div>
+<div id="path"></div>
+<div class="note"><b>Date clash.</b> Your bootcamp's last three days (18–20 Jan) overlap your Infosys onboarding on 18 Jan. Levels 8 and 9 show when to study them earlier, on 16–17 Jan.</div>
+<p style="color:var(--mut);font-size:.9rem;padding-bottom:30px">Examples are simplified to teach the idea. Menu and task names can differ by Workday version; where your bootcamp material differs, follow it.</p>
+</div>
+
+<style>
+#lesson{max-width:760px;margin:auto;padding:0 18px 40px;overflow-x:clip}
+.lbar{position:sticky;top:0;background:var(--bg);display:flex;gap:10px;align-items:center;padding:10px 0;z-index:5;border-bottom:1px solid var(--line)}
+.lbar .hb{white-space:nowrap;flex:none}.lbar span{color:var(--mut);font-size:.9rem;margin-left:auto;text-align:right}
+.dots{display:flex;gap:6px;margin:14px 0 4px}.dots i{flex:1;height:6px;border-radius:6px;background:var(--line);transition:background .4s}.dots i.f{background:var(--acc)}
+.ltitle{color:var(--acc);font-weight:700;font-size:.9rem;text-transform:uppercase;letter-spacing:.05em;margin:12px 0 0}
+.lc{animation:slide .4s ease-out}@keyframes slide{from{opacity:.2;transform:translateX(24px)}}
+.lc h2{font-size:1.6rem;margin:6px 0 12px}
+.ex{background:var(--sunsoft);border-left:4px solid var(--sun);border-radius:0 10px 10px 0;padding:10px 16px;margin:14px 0}.ex b.k{color:var(--sun);display:block;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em}
+.words{background:var(--oksoft);border-radius:10px;padding:10px 16px;margin:14px 0}.words b.k{color:var(--ok);display:block;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em}
+.words dl{margin:4px 0}.words dt{font-weight:700;display:inline}.words dd{display:inline;margin:0}.words dd::after{content:"";display:block;margin-bottom:4px}
+.chk{background:var(--card);border:2px solid var(--acc);border-radius:12px;padding:14px 16px;margin:14px 0}.chk b.k{color:var(--acc);display:block;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em}
+.chk button{display:block;width:100%;text-align:left;margin:6px 0}.chk button.right{background:var(--oksoft);border-color:var(--ok)}.chk button.wrong{background:var(--badsoft);border-color:var(--bad)}
+.lnav{display:flex;gap:10px;justify-content:space-between;margin-top:22px}.lnav .pri{min-width:130px}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:10px 0}.people div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}.people b{display:block}
+.tree,.tree ul{list-style:none;padding-left:18px;margin:4px 0;border-left:2px solid var(--line)}.tree li{margin:5px 0}
+.q{margin:14px 0}.q button{display:block;width:100%;text-align:left;margin:5px 0}.q button.right{background:var(--oksoft);border-color:var(--ok)}.q button.wrong{background:var(--badsoft);border-color:var(--bad)}
+</style>
+<style>
+.anim{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0}
+@media (max-width:520px){.anim{margin:14px -10px;padding:10px 8px}}
+.anim .atitle{font:700 .8rem var(--body);text-transform:uppercase;letter-spacing:.06em;color:var(--acc);margin:0 0 4px}
+.anim svg{width:100%;height:auto;display:block}
+.nd rect{fill:var(--card);stroke:var(--line);stroke-width:1.6;transition:fill .4s,stroke .4s}.nd.done rect{stroke:var(--acc)}
+.nd.now rect{fill:var(--soft);stroke:var(--acc);stroke-width:3;animation:pulse 1.6s ease-in-out infinite}
+.nd.good rect{fill:var(--oksoft);stroke:var(--ok)}.nd.bad rect{fill:var(--badsoft);stroke:var(--bad)}@keyframes pulse{50%{stroke-width:5}}
+.nl{font:700 14px var(--body);fill:var(--ink);text-anchor:middle}.ns{font:400 11.5px var(--body);fill:var(--mut);text-anchor:middle}
+.el{font:600 10.5px var(--body);fill:var(--mut);text-anchor:middle;paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.ed{stroke:var(--line);stroke-width:2}.ed.run{stroke:var(--acc);stroke-dasharray:6 5;animation:dash .8s linear infinite}@keyframes dash{to{stroke-dashoffset:-22}}
+.ah{fill:var(--mut)}.tok rect{fill:var(--sun)}.tok text{font:700 11.5px var(--body);fill:var(--bg);text-anchor:middle}
+.cap{min-height:3.3em;margin:8px 0}.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.cnt{color:var(--mut);font-size:.9rem}
+.ctl .play{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:700;min-width:84px}
+.sout{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:4.8em;font:13px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;margin:8px 0 0}
+.tl{position:relative;height:96px;margin:18px 56px 6px}.tl .bar{position:absolute;left:0;right:0;top:44px;height:4px;background:var(--line);border-radius:4px}
+.tl .m{position:absolute;top:0;transform:translateX(-50%);text-align:center;font-size:.8rem;font-weight:700;transition:left .7s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.tl .m i{display:block;width:16px;height:16px;border-radius:50%;margin:4px auto 0}.tl .en{color:var(--mut)}.tl .en i{background:var(--mut);margin-top:22px}.tl .ef{color:var(--acc);top:auto;bottom:0}.tl .ef i{background:var(--acc);margin:0 auto 4px}
+.tl .t{position:absolute;top:52px;font-size:.75rem;color:var(--mut);white-space:nowrap}.tl .m{max-width:none}
+</style>
+<main id="lesson" hidden></main>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+let st={done:{},ans:{},quiz:{},cap:{},pos:{}};
+try{Object.assign(st,JSON.parse(localStorage.getItem('wd3')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('wd3',JSON.stringify(st))}catch(e){}};
+
+/* ================= animation engine ================= */
+const NS='http://www.w3.org/2000/svg';let uid=0;
+function mk(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.append(e);return e}
+function edgePt(A,B){const dx=B.x-A.x,dy=B.y-A.y,sx=dx?(B.w/2+3)/Math.abs(dx):Infinity,sy=dy?(B.h/2+3)/Math.abs(dy):Infinity,s=Math.min(sx,sy);return{x:B.x-dx*s,y:B.y-dy*s}}
+function scene(host,S){
+ if(host._stop)host._stop();const id='ar'+(++uid);host.classList.add('anim');
+ host.innerHTML=(S.title?`<p class="atitle">${S.title}</p>`:'')+`<svg viewBox="0 0 480 ${S.h}" role="img" aria-label="${S.title||'Animated diagram'}"><defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs></svg>`+(S.out?'<pre class="sout" aria-label="Output"></pre>':'')+`<p class="cap" aria-live="polite"></p><div class="ctl"><button type="button">Back</button><button type="button" class="play">Play</button><button type="button">Next</button><span class="cnt"></span></div>`;
+ const svg=host.querySelector('svg'),gE=mk('g',{},svg),gN=mk('g',{},svg),N={},E=[];
+ for(const k in S.nodes){const[x,y,l,s,w=130]=S.nodes[k],h=s?48:36,g=mk('g',{class:'nd'},gN);mk('rect',{x:x-w/2,y:y-h/2,width:w,height:h,rx:10},g);mk('text',{x,y:s?y-4:y+5,class:'nl'},g).textContent=l;if(s)mk('text',{x,y:y+14,class:'ns'},g).textContent=s;N[k]={x,y,w,h,g}}
+ for(const[a,b,l]of S.edges||[]){const A=N[a],B=N[b],p=edgePt(B,A),q=edgePt(A,B),ln=mk('line',{x1:p.x,y1:p.y,x2:q.x,y2:q.y,class:'ed','marker-end':`url(#${id})`},gE);E.push({a,b,ln});if(l)mk('text',{x:(p.x+q.x)/2,y:(p.y+q.y)/2-6,class:'el'},gE).textContent=l}
+ const tk=mk('g',{class:'tok'},svg),tr=mk('rect',{rx:9,height:20,y:-10},tk),tt=mk('text',{y:4},tk);
+ const cap=host.querySelector('.cap'),cnt=host.querySelector('.cnt'),sout=host.querySelector('.sout'),[bB,bP,bN]=host.querySelectorAll('.ctl button'),last=S.steps.length-1;
+ let cur=-1,tx=null,ty=null,timer=null,raf=0;
+ const setTok=t=>{tt.textContent=t||'';const w=Math.max(30,(t||'').length*6.9+16);tr.setAttribute('width',w);tr.setAttribute('x',-w/2);tk.style.display=t?'':'none'};
+ const place=(x,y)=>tk.setAttribute('transform',`translate(${x},${y})`);
+ function move(x,y,anim){cancelAnimationFrame(raf);if(!anim||tx===null||reduce){tx=x;ty=y;place(x,y);return}const x0=tx,y0=ty,t0=performance.now(),D=750;const f=t=>{const k=Math.min(1,(t-t0)/D),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;tx=x0+(x-x0)*e;ty=y0+(y-y0)*e;place(tx,ty);if(k<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+ function go(i,anim){i=Math.max(0,Math.min(last,i));const prev=cur;cur=i;const vis=new Set(),mark={},out=[];let tok='';
+  for(let j=0;j<=i;j++){const s=S.steps[j];vis.add(s.go);if(s.tok!==undefined)tok=s.tok;if(s.mark)Object.assign(mark,s.mark);if(s.out!==undefined)out.push(s.out)}
+  const s=S.steps[i];for(const k in N){const c=['nd'];if(vis.has(k))c.push('done');if(k===s.go)c.push('now');if(mark[k])c.push(mark[k]);N[k].g.setAttribute('class',c.join(' '))}
+  const pg=i>0?S.steps[i-1].go:null;E.forEach(e=>e.ln.setAttribute('class','ed'+(pg&&((e.a===pg&&e.b===s.go)||(e.b===pg&&e.a===s.go))?' run':'')));
+  setTok(tok);const n=N[s.go];move(n.x,n.y-n.h/2,anim&&prev===i-1);
+  cap.innerHTML=s.say;cnt.textContent=`Step ${i+1} of ${last+1}`;if(sout)sout.textContent=out.join('\n');
+  bB.disabled=i===0;bN.disabled=i===last;bP.textContent=timer?'Pause':(i>=last?'Replay':'Play')}
+ function stop(){clearInterval(timer);timer=null;bP.textContent=cur>=last?'Replay':'Play'}
+ function play(){if(timer)return stop();if(cur>=last)go(0,false);timer=setInterval(()=>{if(cur>=last)return stop();go(cur+1,true)},S.speed||3200);bP.textContent='Pause'}
+ bB.onclick=()=>{stop();go(cur-1,false)};bN.onclick=()=>{stop();go(cur+1,true)};bP.onclick=play;
+ host._stop=stop;host._play=()=>{if(!timer)play()};go(0,false);return host}
+
+/* ================= scenes ================= */
+const SC={
+journey:{title:'One employee\'s journey',h:200,nodes:{h:[80,45,'Hire','joins NovaTech'],s:[240,45,'Set up','team, job, manager'],p:[400,45,'Pay','salary every month'],g:[400,150,'Grow','review, promotion'],m:[240,150,'Move','new team or city'],x:[80,150,'Exit','leaves the company']},edges:[['h','s'],['s','p'],['p','g'],['g','m'],['m','x']],steps:[
+{go:'h',tok:'Kiran',say:'Kiran accepts a job offer. HR records that he is <b>hired</b>.'},
+{go:'s',say:'He is given a team, a manager and a job title.'},
+{go:'p',say:'Every month he must be <b>paid</b> the right amount.'},
+{go:'g',say:'Each year his work is reviewed. He may get a raise or a promotion.'},
+{go:'m',say:'Later he may <b>move</b> to another team or city.'},
+{go:'x',mark:{x:'good'},say:'One day he leaves. HR handles every step of this journey, called <b>hire to retire</b>.'}]},
+tenant:{title:'One Workday, many companies',h:215,nodes:{you:[80,45,'You','browser or app'],wd:[240,45,'Workday cloud','same software'],rel:[400,45,'New features','March, September'],a:[85,165,'NovaTech tenant','its own data',140],b:[245,165,'Company B','its own tenant'],c:[400,165,'Company C','its own tenant']},edges:[['you','wd'],['rel','wd'],['wd','a'],['wd','b'],['wd','c']],steps:[
+{go:'you',tok:'sign in',say:'You open NovaTech\'s Workday link in a browser. Nothing is installed.'},
+{go:'wd',say:'You reach Workday\'s computers on the internet. Every company uses the <b>same software</b> there.'},
+{go:'a',say:'Workday opens only NovaTech\'s private space, its <b>tenant</b>.'},
+{go:'b',say:'Company B has its own tenant. NovaTech can never see B\'s data, and B can never see NovaTech\'s.'},
+{go:'rel',tok:'update',say:'Twice a year Workday adds <b>new features</b>.'},
+{go:'wd',say:'They are added once, on Workday\'s side.'},
+{go:'a',mark:{a:'good'},say:'Every tenant gets them at the same time. Nobody installs anything.'}]},
+orgs:{title:'One worker, several groups',h:270,nodes:{k:[240,135,'Kiran','one worker'],sup:[90,45,'Supervisory','Web team'],reg:[240,45,'Region','South India'],comp:[390,45,'Company','NovaTech India'],cc:[90,225,'Cost center','CC-100 Product'],cus:[240,225,'Custom','Cricket club'],loc:[390,225,'Location','Hyderabad']},edges:[['k','sup'],['k','reg'],['k','comp'],['k','cc'],['k','cus'],['k','loc']],steps:[
+{go:'k',tok:'Kiran',say:'Kiran belongs to several groups at the same time. Each one answers a different question.'},
+{go:'sup',say:'<b>Who is my manager?</b> His supervisory organization: Web, managed by Sana.'},
+{go:'comp',say:'<b>Who legally employs me?</b> His company: NovaTech India Pvt Ltd.'},
+{go:'cc',say:'<b>Whose budget pays my salary?</b> His cost center: CC-100 Product.'},
+{go:'loc',say:'<b>Where do I work?</b> His location: Hyderabad.'},
+{go:'reg',say:'<b>Which business area?</b> His region: South India.'},
+{go:'cus',say:'<b>Anything else?</b> A custom group, like the cricket club.'},
+{go:'k',mark:{k:'good'},say:'Remember: <b>supervisory = reporting line</b>. The others are about money, law, place or special groups.'}]},
+object:{title:'Information linked together',h:255,nodes:{k:[240,40,'Worker','Kiran'],pos:[90,128,'Position','P-014'],loc:[390,128,'Location','Hyderabad'],prof:[90,215,'Job profile','Software Engineer'],org:[240,215,'Team','Web'],mgr:[390,215,'Manager','Sana']},edges:[['k','pos','fills'],['k','loc','works at'],['pos','prof','uses'],['pos','org','sits in'],['org','mgr','managed by']],steps:[
+{go:'k',tok:'Kiran',say:'Kiran is one <b>instance</b> of the Worker object. His name and hire date are <b>fields</b>.'},
+{go:'pos',say:'Kiran is linked to his position, P-014.'},
+{go:'prof',say:'P-014 is linked to the job profile Software Engineer.'},
+{go:'org',say:'P-014 is linked to the Web team.'},
+{go:'mgr',say:'Web is linked to its manager, Sana. So Workday knows Sana is Kiran\'s manager, without anyone typing it on Kiran\'s page.'},
+{go:'loc',say:'Kiran is also linked to his location, Hyderabad.'},
+{go:'k',mark:{k:'good'},say:'Following these links is how Workday answers questions like "Who is Kiran\'s manager?"'}]},
+catalog:{title:'From job template to person',h:195,nodes:{jfg:[90,45,'Job family group','Technology',140],jf:[240,45,'Job family','Software Dev',140],jp:[395,45,'Job profile','Software Engineer',140],gr:[90,152,'Pay grade','Engineer G3'],wk:[240,152,'Worker','Kiran'],pos:[395,152,'Position','P-014 in Web',140]},edges:[['jfg','jf'],['jf','jp'],['jp','gr','sets'],['jp','pos'],['pos','wk']],steps:[
+{go:'jfg',tok:'jobs',say:'The biggest box: <b>Technology</b> jobs.'},
+{go:'jf',say:'Inside it, a smaller box: <b>Software Development</b> jobs.'},
+{go:'jp',say:'Inside that, the template: <b>Software Engineer</b>.'},
+{go:'gr',say:'The template also says which pay grade fits this job. You will learn grades in Level 4.'},
+{go:'pos',tok:'P-014',say:'HR creates a seat, position <b>P-014</b>, in the Web team using this template.'},
+{go:'wk',tok:'Kiran',mark:{wk:'good'},say:'Kiran is hired into that seat.'}]},
+sec:{title:'Why Arjun can see Kiran\'s salary',h:285,nodes:{u:[80,45,'User','Arjun'],pos:[240,45,'Position','Head of Eng.'],role:[398,45,'Role','Manager · Engineering',150],sg:[398,152,'Security group','Manager group',150],dom:[240,152,'Domain','salary data',140],it:[80,152,'Result','can see salary'],act:[240,250,'Activate','turn changes on']},edges:[['u','pos','holds'],['pos','role','has'],['role','sg','member of'],['sg','dom','View'],['dom','it'],['act','dom']],steps:[
+{go:'u',tok:'Arjun',say:'Arjun signs in.'},
+{go:'pos',say:'He holds the position Head of Engineering.'},
+{go:'role',say:'That position has the <b>Manager</b> role on the Engineering team (and the teams inside it).'},
+{go:'sg',say:'The role puts him in the <b>Manager security group</b>. It only works for people in his teams.'},
+{go:'dom',say:'The salary <b>domain</b> says: the Manager group may <b>View</b>.'},
+{go:'it',mark:{it:'good'},say:'So Arjun can see Kiran\'s salary. Not Meera\'s, because she is in HR.'},
+{go:'act',tok:'admin',say:'When an admin changes these rules, the change waits until they <b>activate</b> it.'}]},
+comp:{title:'How Kiran\'s pay is suggested',h:200,nodes:{job:[85,45,'Job profile','Software Engineer',140],gr:[240,45,'Grade','Engineer G3'],gp:[395,45,'Grade profile','Bengaluru range',140],off:[85,155,'Suggested pay','₹12 L + allowance',140],pl:[240,155,'Plans','salary, allowance',140],el:[395,155,'Eligibility rule','location = Bengaluru',140]},edges:[['job','gr','sets'],['gr','gp'],['el','gp','picks'],['el','pl','allows'],['pl','off']],steps:[
+{go:'job',tok:'new hire',say:'Kiran is hired as a Software Engineer in Bengaluru. That job uses grade <b>Engineer G3</b>.'},
+{go:'gr',say:'The grade has a pay range.'},
+{go:'gp',say:'It has different ranges for Hyderabad and Bengaluru. These are <b>grade profiles</b>.'},
+{go:'el',say:'A rule (location is Bengaluru) picks the Bengaluru range: ₹9 L to ₹16 L.'},
+{go:'pl',say:'Rules also decide which <b>plans</b> he gets: base salary and an internet allowance.'},
+{go:'off',mark:{off:'good'},say:'HR sees the suggested pay and can adjust it before approving.'}]},
+hub:{title:'Workday talks to other systems',h:240,nodes:{wd:[240,120,'Workday','NovaTech data'],pay:[85,40,'Payroll company','pays salaries',140],ins:[395,40,'Insurance','health cover',140],it:[85,200,'IT tool','laptops, logins',140],rec:[395,200,'Recruiting tool','candidates',140]},edges:[['wd','pay','out'],['wd','ins','out'],['wd','it','out'],['rec','wd','in']],steps:[
+{go:'wd',tok:'data',say:'Workday holds NovaTech\'s people data. Other systems need some of it.'},
+{go:'pay',say:'<b>Outbound:</b> new joiners and pay changes go to the payroll company.'},
+{go:'ins',say:'<b>Outbound:</b> the insurance company gets the list of people to cover.'},
+{go:'it',say:'<b>Outbound:</b> the IT tool gets joiners and leavers, to create or remove logins.'},
+{go:'rec',tok:'Anu',say:'<b>Inbound:</b> the recruiting tool sends a selected candidate.'},
+{go:'wd',mark:{wd:'good'},say:'She arrives in Workday as a new hire. Each of these automatic data movements is an <b>integration</b>.'}]},
+api:{title:'One API call',h:200,nodes:{app:[80,45,'Other app','wants data'],tok:[240,45,'Prove identity','user or token',140],ep:[400,45,'Workday address','a web service'],sec:[400,155,'Security check','is it allowed?',140],op:[240,155,'Operation','Get_Workers'],res:[80,155,'Answer','XML or JSON']},edges:[['app','tok'],['tok','ep'],['ep','sec'],['sec','op'],['op','res']],steps:[
+{go:'app',tok:'request',say:'Another app wants Kiran\'s details.'},
+{go:'tok',say:'It proves who it is, like showing an ID card.'},
+{go:'ep',say:'It sends the request to a Workday web address that accepts such requests.'},
+{go:'sec',say:'Workday checks that this caller is allowed to read worker data.'},
+{go:'op',say:'Workday runs the operation <b>Get_Workers</b>.'},
+{go:'res',tok:'Kiran',mark:{res:'good'},say:'The app gets the answer as XML or JSON text.'}]},
+raas:{title:'A report used by another system',h:200,nodes:{app:[80,45,'Vendor app','needs data'],url:[240,45,'Report link','web address'],auth:[400,45,'Sign in','as an ISU'],rep:[400,155,'Report','runs now'],fmt:[240,155,'Format','XML, JSON, CSV'],res:[80,155,'Vendor app','gets the rows']},edges:[['app','url'],['url','auth'],['auth','rep'],['rep','fmt'],['fmt','res']],steps:[
+{go:'app',tok:'request',say:'A vendor\'s system needs NovaTech\'s active workers every morning.'},
+{go:'url',say:'It calls the report\'s web address. This works only for advanced reports switched on as web services.'},
+{go:'auth',say:'It signs in with a special integration account (Level 9 explains these).'},
+{go:'rep',say:'The report runs, exactly like when a person runs it.'},
+{go:'fmt',tok:'JSON',say:'The result comes back as XML, or as JSON or CSV if asked.'},
+{go:'res',mark:{res:'good'},say:'This is called <b>RaaS</b>: Report as a Service.'}]},
+eibout:{title:'Outbound EIB',h:200,nodes:{l:[80,45,'Start','now or on schedule'],g:[240,45,'Get data','from a report'],t:[400,45,'Transform','change the format'],d:[400,155,'Deliver','SFTP, email'],v:[240,155,'Vendor','insurance company',140],e:[80,155,'Integration event','the run\'s record',140]},edges:[['l','g'],['g','t'],['t','d'],['d','v'],['v','e']],steps:[
+{go:'l',tok:'Monday',say:'The EIB starts by hand or on a schedule, say every Monday at 6 AM.'},
+{go:'g',tok:'XML',say:'<b>Get data:</b> it runs a report, such as active workers with date of birth.'},
+{go:'t',tok:'CSV',say:'<b>Transform:</b> it changes the format, for example XML to CSV.'},
+{go:'d',say:'<b>Deliver:</b> it sends the file, usually to the vendor\'s server by SFTP.'},
+{go:'v',mark:{v:'good'},say:'The insurance company receives the file.'},
+{go:'e',say:'Every run leaves a record, the <b>integration event</b>, with its status and the file. Look here first when something goes wrong.'}]},
+eibin:{title:'Inbound EIB',h:200,nodes:{tp:[85,45,'Template','a spreadsheet',140],f:[240,45,'Fill rows','one per new hire'],a:[395,45,'Attach file','to the EIB',140],v:[395,155,'Check','every row',140],w:[240,155,'Load','web service',140],r:[85,155,'Result','loaded + errors',140]},edges:[['tp','f'],['f','a'],['a','v'],['v','w'],['w','r']],steps:[
+{go:'tp',tok:'template',say:'Workday gives you a <b>spreadsheet template</b> whose columns match what it needs.'},
+{go:'f',tok:'40 hires',say:'You fill one row per new hire, using Workday\'s exact codes (IDs) for teams, positions and locations.'},
+{go:'a',say:'You attach the file to the inbound EIB and start it.'},
+{go:'v',mark:{v:'bad'},say:'Workday checks every row. Row 7 has a location code that doesn\'t exist, so that row fails.'},
+{go:'w',mark:{v:'good'},say:'Good rows are loaded, exactly as if HR had typed them one by one.'},
+{go:'r',mark:{r:'good'},say:'You read the error, fix row 7 and load it again. Always try a load in a test tenant first.'}]},
+ccw:{title:'A ready-made connector',h:285,nodes:{t:[85,45,'Connector','Core Connector: Worker',150],s:[245,45,'Services','which data areas'],a:[400,45,'Field attributes','which fields',140],m:[400,150,'Integration maps','WD value → code',140],c:[245,150,'Change detection','only what changed',140],x:[85,150,'Workday XML','standard output',140],d:[85,250,'Transform','XSLT → vendor file',150],o:[265,250,'Deliver','SFTP to vendor']},edges:[['t','s'],['s','a'],['a','m'],['m','c'],['c','x'],['x','d'],['d','o']],steps:[
+{go:'t',tok:'run',say:'Start from Workday\'s ready-made template, <b>Core Connector: Worker</b>.'},
+{go:'s',say:'Switch on the data areas you need: personal data, job, pay and so on.'},
+{go:'a',say:'Pick the exact fields.'},
+{go:'m',say:'<b>Integration maps</b> turn Workday values into the vendor\'s codes: Hyderabad becomes HYD.'},
+{go:'c',tok:'3 changes',say:'<b>Change detection</b> keeps only workers who changed since the last successful run.'},
+{go:'x',say:'The result is Workday\'s standard XML.'},
+{go:'d',tok:'CSV',say:'A second step reshapes it into the vendor\'s own layout (Level 8 teaches how).'},
+{go:'o',mark:{o:'good'},say:'The file goes to the vendor. Next time, only new changes are sent.'}]},
+pay:{title:'Salary paid by an outside company',h:200,nodes:{h:[85,45,'Workday','hires, pay changes',140],g:[240,45,'Pay group','1–15 Jan'],c:[395,45,'Connector','PECI or PICOF',140],d:[395,155,'Transform','vendor format',140],v:[240,155,'Payroll company','calculates pay',140],b:[85,155,'Results','payslips',140]},edges:[['h','g'],['g','c'],['c','d'],['d','v'],['v','b']],steps:[
+{go:'h',tok:'changes',say:'HR keeps hiring, promoting and changing pay in Workday.'},
+{go:'g',say:'Workers paid on the same schedule are in one <b>pay group</b>. This period is 1–15 January.'},
+{go:'c',say:'At the end of the period, a payroll connector (<b>PECI</b> or <b>PICOF</b>) collects what changed.'},
+{go:'d',tok:'file',say:'The file is reshaped into the payroll company\'s format.'},
+{go:'v',say:'The payroll company calculates tax, deductions and net pay.'},
+{go:'b',mark:{b:'good'},say:'Employees get paid and receive payslips.'}]},
+studio:{title:'A Studio integration',h:285,nodes:{in:[85,45,'workday-in','start'],call:[245,45,'workday-out-soap','ask for workers',150],md:[400,45,'async-mediation','small steps',140],sp:[400,150,'splitter','one per worker'],rt:[245,150,'route','active or not?'],ag:[85,150,'aggregator','join results'],dl:[85,250,'Deliver','file to vendor'],er:[265,250,'Error handler','log the problem',140]},edges:[['in','call'],['call','md'],['md','sp'],['sp','rt'],['rt','ag'],['ag','dl'],['rt','er','problem']],steps:[
+{go:'in',tok:'start',say:'<b>workday-in</b>: the integration starts.'},
+{go:'call',tok:'page 1 of 3',say:'<b>workday-out-soap</b> asks Workday for workers. Results come in pages, so it repeats until all pages are read.'},
+{go:'md',say:'<b>async-mediation</b> holds small steps, such as setting a value or reshaping the XML.'},
+{go:'sp',tok:'Kiran',say:'<b>splitter</b> breaks the big list into one message per worker.'},
+{go:'rt',say:'<b>route</b> checks a condition and sends each worker down the right path.'},
+{go:'er',tok:'Rahul',mark:{er:'bad'},say:'A worker with missing bank details goes to the <b>error handler</b>, which writes a clear message.'},
+{go:'ag',tok:'file',say:'<b>aggregator</b> joins the good records back into one file.'},
+{go:'dl',mark:{dl:'good'},say:'The file is delivered.'}]},
+xslt:{title:'XSLT turns XML into CSV',h:200,out:true,nodes:{x:[80,45,'Input XML','3 workers'],m:[240,45,'match "/"','start here'],fe:[400,45,'for-each','each worker'],i:[400,155,'if','Status = Active'],v:[240,155,'value-of','pick fields'],o:[80,155,'Output','CSV text']},edges:[['x','m'],['m','fe'],['fe','i'],['i','v'],['v','o'],['o','fe']],steps:[
+{go:'x',tok:'XML',say:'The input XML has three workers: Kiran, Sana and Rahul.'},
+{go:'m',out:'ID,Name,Location',say:'The main template starts and writes the header line.'},
+{go:'fe',tok:'Kiran',say:'<code>for-each</code> takes the workers one by one. First: Kiran.'},
+{go:'i',mark:{i:'good'},say:'<code>if</code> checks his status. Active, so continue.'},
+{go:'v',say:'<code>value-of</code> picks his ID, name and location.'},
+{go:'o',out:'1001,Kiran,Hyderabad',say:'One line is written.'},
+{go:'fe',tok:'Sana',say:'Next: Sana.'},
+{go:'i',mark:{i:'good'},say:'Active.'},
+{go:'o',out:'1002,Sana,Hyderabad',say:'Second line written.'},
+{go:'fe',tok:'Rahul',say:'Next: Rahul.'},
+{go:'i',mark:{i:'bad'},say:'Rahul has left, so the <code>if</code> is false. Nothing is written for him.'},
+{go:'o',tok:'done',mark:{o:'good'},say:'Finished: a header and two lines.'}]},
+isu:{title:'Securing an integration',h:200,nodes:{u:[85,45,'Create ISU','integration account',140],g:[240,45,'ISSG','its security group'],d:[395,45,'Domains','Get or Put',140],a:[395,155,'Activate','turn changes on',140],s:[240,155,'Integration','uses the ISU'],r:[85,155,'Run','safely',140]},edges:[['u','g'],['g','d'],['d','a'],['a','s'],['s','r']],steps:[
+{go:'u',tok:'ISU_Payroll',say:'Create an <b>Integration System User</b>: an account for a program, not a person. It can\'t log in to the screens.'},
+{go:'g',say:'Put it in an <b>Integration System Security Group</b> (ISSG).'},
+{go:'d',say:'Give the group <b>Get</b> (read) or <b>Put</b> (write) on only the data it needs.'},
+{go:'a',say:'Activate the security changes.'},
+{go:'s',say:'Tell the integration to run as this account.'},
+{go:'r',mark:{r:'good'},say:'Now it runs with exactly the access it needs, and no more.'}]},
+deliver:{title:'A Workday project',h:285,nodes:{p:[80,45,'Plan','scope, team'],a:[240,45,'Architect','design'],c:[400,45,'Configure','build, show'],t:[400,155,'Test','everything'],d:[240,155,'Deploy','go live'],m:[80,155,'AMS','support after'],dc:[240,250,'Data conversion','old data in',140]},edges:[['p','a'],['a','c'],['c','t'],['t','d'],['d','m'],['c','dc'],['dc','t']],steps:[
+{go:'p',tok:'NovaTech',say:'<b>Plan:</b> agree what will be built, by whom, by when.'},
+{go:'a',say:'<b>Architect:</b> meetings with the customer to design teams, processes, security, pay and integrations.'},
+{go:'c',say:'<b>Configure:</b> build it in a test tenant and show the customer.'},
+{go:'dc',say:'<b>Data conversion</b> happens alongside: old data is loaded in rounds and checked each time.'},
+{go:'t',say:'<b>Test:</b> full processes, customer testing, and payroll compared with the old system.'},
+{go:'d',say:'<b>Deploy:</b> the real data goes in and the company starts using Workday.'},
+{go:'m',mark:{m:'good'},say:'<b>AMS</b> (support) takes over: fixing problems and adding improvements.'}]}
+};
+
+/* ================= widgets ================= */
+const BPN={i:[80,45,'Start','HR Partner'],a:[240,45,'Add data','propose pay'],m:[400,45,'Approval','Arjun, manager'],c:[400,150,'Condition','pay above ₹15 L?',140],h:[240,240,'Approval','Meera, HR head'],t:[80,150,'To Do','IT: laptop'],d:[80,240,'Done','Kiran is hired']};
+const BPE=[['i','a'],['a','m'],['m','c'],['c','t','no'],['c','h','yes'],['h','t'],['t','d']];
+const BPS={low:[{go:'i',tok:'Hire: Kiran',say:'The HR Partner <b>starts</b> the hire.'},{go:'a',tok:'₹9 L',say:'She adds data: pay of ₹9 L.'},{go:'m',say:'Arjun gets it in his inbox and <b>approves</b>.'},{go:'c',say:'Is pay above ₹15 L? No, so no extra approval.'},{go:'t',say:'IT gets a <b>To Do</b>: prepare a laptop.'},{go:'d',mark:{d:'good'},say:'Done. Kiran is now in Workday as a worker.'}],
+high:[{go:'i',tok:'Hire: Kiran',say:'The HR Partner starts the hire.'},{go:'a',tok:'₹18 L',say:'Pay is ₹18 L.'},{go:'m',say:'Arjun approves.'},{go:'c',say:'Is pay above ₹15 L? <b>Yes</b>, so one more approval is added.'},{go:'h',say:'Meera, the HR head, approves.'},{go:'t',say:'IT gets the To Do.'},{go:'d',mark:{d:'good'},say:'Done. The extra step appeared only because of the condition.'}],
+back:[{go:'i',tok:'Hire: Kiran',say:'The HR Partner starts the hire.'},{go:'a',tok:'₹18 L',say:'Pay is ₹18 L.'},{go:'m',mark:{m:'bad'},say:'Arjun clicks <b>Send Back</b>: "Too high for our budget."'},{go:'a',tok:'₹14 L',say:'The same request returns to the HR Partner. She changes pay to ₹14 L and sends it again.'},{go:'m',mark:{m:'good'},say:'Arjun approves.'},{go:'c',say:'Above ₹15 L? No.'},{go:'t',say:'IT gets the To Do.'},{go:'d',mark:{d:'good'},say:'Done, without starting again from zero.'}],
+deny:[{go:'i',tok:'Hire: Kiran',say:'The HR Partner starts the hire.'},{go:'a',tok:'₹18 L',say:'Pay is ₹18 L.'},{go:'m',mark:{m:'bad'},say:'Arjun clicks <b>Deny</b>. The request stops here for good. To try again, HR must start a new one.'}]};
+const W={
+people(el){el.innerHTML='<div class="people">'+[['Priya','CEO, head of NovaTech'],['Arjun','Head of Engineering'],['Sana','Leads the Web team'],['Ravi','Leads the Platform team'],['Meera','Head of HR'],['Dev','Head of Sales'],['Kiran','New Software Engineer, Web team, Hyderabad'],['Lakshmi','HR Associate']].map(p=>`<div><b>${p[0]}</b>${p[1]}</div>`).join('')+'</div>'},
+org(el){const O=['NovaTech','Priya (CEO)','Everyone',[['Engineering','Arjun','Platform, Web and QA teams',[['Platform','Ravi','builds the core systems'],['Web','Sana','builds the website and apps'],['QA','a QA lead','tests the software']]],['Human Resources','Meera','looks after people'],['Sales','Dev','sells the products']]];
+ el.innerHTML='<div class="card"><ul class="tree"></ul></div><div class="out" aria-live="polite">Click a team to see its details.</div>';const info=el.querySelector('.out');
+ const tree=(n,par)=>{const li=document.createElement('li'),b=document.createElement('button');b.textContent=n[0];b.onclick=()=>info.innerHTML=`<b>${n[0]}</b><br>Manager: ${n[1]}<br>Inside: ${par||'nothing, this is the top'}<br>What it does: ${n[2]}`;li.append(b);if(n[3]){const u=document.createElement('ul');n[3].forEach(c=>u.append(tree(c,n[0])));li.append(u)}return li};
+ el.querySelector('.tree').append(tree(O))},
+bp(el,mode){el.innerHTML=(mode==='full'?'<div class="row"><button data-k="low" class="on">Pay ₹9 L</button><button data-k="high">Pay ₹18 L</button><button data-k="back">Manager sends back</button><button data-k="deny">Manager denies</button></div>':'')+'<div class="S"></div>';
+ const run=k=>{el.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===k));return scene(el.querySelector('.S'),{title:'Hire business process',h:280,nodes:BPN,edges:BPE,steps:BPS[k]})};
+ el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>run(b.dataset.k)._play());run('low')},
+dates(el){const X={f:[31,'Promotion entered today, starting 1 Jan','This is <b>future-dated</b>. Workday shows the old job until 1 Jan, then switches automatically.'],p:[0,'Pay fix entered today, counting from 1 Dec','This is <b>back-dated</b> (retroactive). Payroll must pay the difference for December.'],t:[28,'New phone number, today','Entered and effective on the same day, the most common case.']};
+ el.innerHTML='<div class="row">'+Object.entries(X).map(([k,v],i)=>`<button data-k="${k}" class="${i?'':'on'}">${v[1].split(',')[0]}</button>`).join('')+'</div><div class="tl"><div class="bar"></div><div class="m en" style="left:'+(28/61*100)+'%">Entry: 29 Dec (today)<i></i></div><div class="m ef"><i></i><span class="efl"></span></div><span class="t" style="left:0;transform:none">1 Dec</span><span class="t" style="left:100%;transform:translateX(-100%)">31 Jan</span></div><div class="out" aria-live="polite"></div>';
+ const set=k=>{el.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===k));el.querySelector('.ef').style.left=(X[k][0]/61*100)+'%';el.querySelector('.efl').textContent='Effective: '+['1 Dec','29 Dec','1 Jan'][[0,28,31].indexOf(X[k][0])];el.querySelector('.out').innerHTML=`<b>${X[k][1]}.</b> ${X[k][2]}`};
+ el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>set(b.dataset.k));set('f')},
+staff(el){el.innerHTML='<div class="card"><div class="row"><button data-m="p" class="on">Position management</button><button data-m="j">Job management</button></div><div class="row"><button data-a="h">Hire one person</button><button data-a="l">One person leaves</button><button data-a="s">Create a position</button></div><div class="out" aria-live="polite"></div></div>';
+ let pm=true,seats=3,filled=2;const o=el.querySelector('.out'),sb=el.querySelector('[data-a=s]');
+ const draw=(m='')=>{o.innerHTML=(pm?`Seats: ${'🟦'.repeat(filled)}${'⬜'.repeat(seats-filled)}<br>${filled} filled, ${seats-filled} empty.`:`People: ${'🟦'.repeat(filled)||'none'}<br>${filled} hired. Rule: only Software Engineers in Hyderabad.`)+(m?`<br><b>${m}</b>`:'');sb.hidden=!pm;el.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',(b.dataset.m==='p')===pm))};
+ el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{pm=b.dataset.m==='p';seats=3;filled=2;draw()});
+ el.querySelector('[data-a=h]').onclick=()=>{if(pm&&filled>=seats)return draw('No empty seat. Create a position first.');if(filled>=15)return draw('That is enough for this demo.');filled++;draw(pm?'Hired into an empty seat.':'Hired. No seat needed, only the rule check.')};
+ el.querySelector('[data-a=l]').onclick=()=>{if(!filled)return draw('Nobody left.');filled--;draw(pm?'The seat stays, now empty, ready for someone new.':'The person is gone. There is no seat to keep.')};
+ sb.onclick=()=>{if(seats<12){seats++;draw('Position created. In real life this often needs approval.')}};draw()},
+sec(el){el.innerHTML='<div class="card"><div class="row"><label>Who <select class="u"><option value="arjun">Arjun, manager of Engineering</option><option value="meera">Meera, HR for all NovaTech</option><option value="kiran">Kiran, employee</option><option value="isu">ISU_Payroll, integration account</option></select></label><label>wants to <select class="a"><option value="view">see salary</option><option value="change">start a job change</option><option value="get">read data by web service</option></select></label><label>for <select class="t"><option value="kiran">Kiran (Web)</option><option value="ravi">Ravi (Platform)</option><option value="meera">Meera (HR)</option></select></label></div><button class="pri go">Check</button></div><div class="S"></div>';
+ const NAME={kiran:'Kiran',ravi:'Ravi',meera:'Meera',arjun:'Arjun',isu:'ISU_Payroll'},TEAM={kiran:'eng',ravi:'eng',meera:'hr'},POL={view:['Domain: View','salary data'],change:['Process rule','Change Job: start'],get:['Domain: Get','salary data']};
+ const run=()=>{const u=el.querySelector('.u').value,a=el.querySelector('.a').value,t=el.querySelector('.t').value;let g,ok,why;
+  if(a==='get'){if(u==='isu'){g='Payroll ISSG';ok=true;why='The integration account\'s group has <b>Get</b> on salary data for everyone.'}else{g='No matching group';ok=false;why='Only the integration group may read data by web service. People use the screens.'}}
+  else if(u==='isu'){g='Payroll ISSG';ok=false;why='Integration accounts cannot use the screens at all.'}
+  else if(u===t){g='Employee as Self';ok=a==='view';why=ok?'Everyone can see their own pay.':'Nobody can start a job change for themselves here.'}
+  else if(u==='meera'){g='HR Partner';ok=true;why='Meera is HR Partner for the whole company, so she covers everyone.'}
+  else if(u==='arjun'){g='Manager';ok=TEAM[t]==='eng';why=ok?`${NAME[t]} is in Engineering, Arjun\'s area.`:`Arjun manages only Engineering. ${NAME[t]} is in HR.`}
+  else{g='No matching group';ok=false;why=`Kiran has no role over ${NAME[t]}.`}
+  const steps=[{go:'u',tok:NAME[u],say:`${NAME[u]} wants to ${el.querySelector('.a').selectedOptions[0].text} for ${NAME[t]}.`},{go:'g',mark:g==='No matching group'?{g:'bad'}:{},say:g==='No matching group'?'Workday looks for a group that allows this. There is none.':`Workday finds the group <b>${g}</b>.`},{go:'p',say:`It checks the rule for <b>${POL[a][1]}</b>.`},{go:'r',mark:{r:ok?'good':'bad'},say:(ok?'<b>Allowed.</b> ':'<b>Not allowed.</b> ')+why}];
+  return scene(el.querySelector('.S'),{title:'Access check',h:200,nodes:{u:[80,45,'Person',NAME[u]],g:[240,45,'Security group',g,150],p:[400,45,POL[a][0],POL[a][1],150],r:[240,155,ok?'Allowed':'Not allowed',`${NAME[t]}\'s data`,150]},edges:[['u','g'],['g','p'],['p','r']],steps})};
+ el.querySelector('.go').onclick=()=>run()._play();run()},
+sal(el){const RG={hyd:[8,11,14],blr:[9,12.5,16]};
+ el.innerHTML='<div class="card"><label>City <select class="c"><option value="hyd">Hyderabad: ₹8 L to ₹14 L</option><option value="blr">Bengaluru: ₹9 L to ₹16 L</option></select></label><p style="margin:12px 0 0">Kiran\'s yearly salary: <b class="v"></b></p><input type="range" class="r" min="5" max="20" step="0.5" value="11" style="width:100%" aria-label="Yearly salary in lakh rupees"><div style="position:relative;height:40px;margin:30px 6px 34px;background:var(--line);border-radius:8px"><div class="band" style="position:absolute;top:0;bottom:0;background:var(--oksoft);border:2px solid var(--ok);border-radius:8px;transition:left .6s,width .6s"></div><div class="mid" style="position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ok);transition:left .6s"></div><div class="mk" style="position:absolute;top:-12px;width:6px;height:64px;margin-left:-3px;background:var(--acc);border-radius:3px;transition:left .6s cubic-bezier(.2,.8,.2,1)"></div><span class="l0" style="position:absolute;top:44px;font-size:.8rem;transform:translateX(-50%)"></span><span class="l1" style="position:absolute;top:44px;font-size:.8rem;transform:translateX(-50%)"></span><span class="l2" style="position:absolute;top:44px;font-size:.8rem;transform:translateX(-50%)"></span></div><div class="out" aria-live="polite"></div></div>';
+ const q=s=>el.querySelector(s),pct=v=>((v-5)/15*100)+'%';
+ const draw=()=>{const v=+q('.r').value,[mn,md,mx]=RG[q('.c').value];q('.v').textContent=`₹${v} lakh`;q('.band').style.left=pct(mn);q('.band').style.width=(mx-mn)/15*100+'%';q('.mid').style.left=pct(md);q('.mk').style.left=pct(v);
+  [['.l0',mn,'min'],['.l1',md,'mid'],['.l2',mx,'max']].forEach(([s,x,l])=>{q(s).style.left=pct(x);q(s).textContent=`${l} ₹${x} L`});
+  const cr=v/md;q('.out').innerHTML=(v<mn?'<b>Below the range.</b> Paid less than the minimum; HR should review.':v>mx?'<b>Above the range.</b> Needs special approval or a higher grade.':cr<.95?'<b>Inside the range</b>, below the middle.':cr<=1.05?'<b>Right around the middle</b> of the range.':'<b>Inside the range</b>, above the middle.')+`<br>Compa-ratio: ₹${v} L ÷ ₹${md} L = <b>${cr.toFixed(2)}</b>`};
+ q('.r').addEventListener('input',draw);q('.c').addEventListener('change',draw);draw()},
+rep(el){const D=[['Kiran','Web','Hyderabad','Software Engineer','2025-07-01',11,'Active'],['Sana','Web','Hyderabad','Senior Software Engineer','2022-03-14',19,'Active'],['Ravi','Platform','Bengaluru','Senior Software Engineer','2021-11-02',21,'Active'],['Anu','Platform','Bengaluru','Software Engineer','2024-01-08',12.5,'Active'],['Meera','HR','Hyderabad','HR Manager','2020-06-01',24,'Active'],['Lakshmi','HR','Hyderabad','HR Associate','2025-02-10',6.5,'Active'],['Dev','Sales','Bengaluru','Sales Manager','2023-09-18',18,'Active'],['Rahul','Web','Hyderabad','Software Engineer','2023-05-22',10,'Left']];
+ const F=['Team','City','Job','Hire date','Salary (₹ L)','Status'],ON=[1,1,0,0,0,0];
+ el.innerHTML=`<div class="card"><p style="margin:0"><b>1. Columns (fields)</b></p><div class="row">${F.map((f,i)=>`<label><input type="checkbox" data-f="${i}" ${ON[i]?'checked':''}> ${f}</label>`).join('')}</div><p style="margin:8px 0 0"><b>2. Filters and order</b></p><div class="row"><label>City <select class="loc"><option>All</option><option>Hyderabad</option><option>Bengaluru</option></select></label><label>Status <select class="sta"><option value="a">Active only</option><option value="all">Everyone</option></select></label><label>Order <select class="so"><option value="name">By name</option><option value="hire">By hire date</option><option value="sal">Highest salary first</option></select></label><label>Group <select class="grp"><option value="no">No grouping</option><option value="team">Count by team</option></select></label></div></div><div class="tw tb"></div><div class="out note2"></div>`;
+ const q=s=>el.querySelector(s);
+ const draw=()=>{let r=D.filter(w=>(q('.loc').value==='All'||w[2]===q('.loc').value)&&(q('.sta').value==='all'||w[6]==='Active'));const so=q('.so').value;r.sort((a,b)=>so==='hire'?a[4].localeCompare(b[4]):so==='sal'?b[5]-a[5]:a[0].localeCompare(b[0]));const on=F.map((_,i)=>q(`[data-f="${i}"]`).checked);let h;
+  if(q('.grp').value==='team'){const g={};r.forEach(w=>{g[w[1]]=g[w[1]]||{n:0,h:0,b:0};g[w[1]].n++;g[w[1]][w[2]==='Hyderabad'?'h':'b']++});h='<table class="fade"><tr><th>Team</th><th class="n">Hyderabad</th><th class="n">Bengaluru</th><th class="n">Total</th></tr>'+Object.entries(g).map(([k,v])=>`<tr><td>${k}</td><td class="n">${v.h}</td><td class="n">${v.b}</td><td class="n">${v.n}</td></tr>`).join('')+'</table>';q('.note2').innerHTML='Rows and columns that count things: this is a <b>matrix report</b>.'}
+  else{h='<table class="fade"><tr><th>Worker</th>'+F.map((f,i)=>on[i]?`<th${i===4?' class="n"':''}>${f}</th>`:'').join('')+'</tr>'+r.map(w=>`<tr><td>${w[0]}</td>`+w.slice(1).map((v,i)=>on[i]?`<td${i===4?' class="n"':''}>${v}</td>`:'').join('')+'</tr>').join('')+'</table>';q('.note2').innerHTML=`${r.length} rows. Each row is one <b>worker</b> (the primary business object).`}
+  q('.tb').innerHTML=h};
+ el.querySelectorAll('input,select').forEach(e=>e.addEventListener('change',draw));draw()},
+cf(el,set){const ALL={
+'Concatenate Text':{i:['First name','Kiran'],j:['Last name','Rao'],r:'Kiran Rao',w:'Joins pieces of text together.'},
+'Date Difference':{i:['Hire date','01-Jul-2025'],j:['Today','07-Jan-2027'],r:'18 months',w:'Counts the time between two dates.'},
+'Increment or Decrement Date':{i:['Hire date','01-Jul-2025'],j:['Add','6 months'],r:'01-Jan-2026',w:'Moves a date forward or back. Here: end of probation.'},
+'Arithmetic Calculation':{i:['Yearly salary','₹11,00,000'],j:['Divide by','12'],r:'₹91,667',w:'Adds, subtracts, multiplies or divides numbers.'},
+'True/False Condition':{i:['City','Hyderabad'],j:['Status','Active'],r:'True',w:'Answers yes or no. Here: "lives in Hyderabad AND is active?"'},
+'Format Date':{i:['Hire date','2025-07-01'],j:['Style','DD-MMM-YYYY'],r:'01-Jul-2025',w:'Writes a date in the style someone needs.'},
+'Substring Text':{i:['Employee ID','NT-1001'],j:['Take','characters 4 to 7'],r:'1001',w:'Cuts out part of a text.'},
+'Lookup Related Value':{i:['Worker','Kiran'],j:['Linked item','his manager, Sana'],r:'sana@novatech.in',w:'Follows one link and reads a field there. Here: Kiran\'s manager\'s email.'},
+'Extract Single Instance':{i:['Job history','3 events'],j:['Pick where','type = Hire'],r:'Hire, 01-Jul-2025',w:'From a list of many, picks one that matches a condition.'},
+'Count Related Instances':{i:['Web team','Kiran, Sana, Rahul'],j:['Count where','status = Active'],r:'2',w:'Counts linked items, optionally with a condition.'},
+'Evaluate Expression':{i:['Service months','18'],j:['Rules','under 12 / under 36 / else'],r:'1–3 years',w:'Checks rules in order and returns the first match: "New", "1–3 years" or "Veteran".'}};
+ const keys=set==='easy'?Object.keys(ALL).slice(0,7):Object.keys(ALL).slice(7);
+ el.innerHTML=`<div class="card"><label>Choose a function <select class="t">${keys.map(k=>`<option>${k}</option>`).join('')}</select></label><div class="out i"></div></div><div class="S"></div>`;
+ const run=()=>{const k=el.querySelector('.t').value,c=ALL[k];el.querySelector('.i').innerHTML=`<b>${k}:</b> ${c.w}`;
+  return scene(el.querySelector('.S'),{title:'Calculated field',h:200,speed:2400,nodes:{a:[90,45,c.i[0],c.i[1],150],b:[90,155,c.j[0],c.j[1],150],f:[260,100,'Function',k,180],o:[415,100,'Result',c.r,120]},edges:[['a','f'],['b','f'],['f','o']],steps:[{go:'a',tok:'input',say:`Input 1: <b>${c.i[0]}</b> = ${c.i[1]}`},{go:'f',say:`Goes into <b>${k}</b>.`},{go:'b',tok:'input',say:`Input 2: <b>${c.j[0]}</b> = ${c.j[1]}`},{go:'f',say:'The function combines them.'},{go:'o',tok:'result',mark:{o:'good'},say:`Result: <b>${c.r}</b>. Use it as a report column, filter or rule.`}]})};
+ el.querySelector('.t').addEventListener('change',()=>run()._play());run()},
+formats(el){const F={CSV:['Employee_ID,Name,Team,Location,Hire_Date\n1001,Kiran,Web,Hyderabad,2025-07-01\n1002,Sana,Web,Hyderabad,2022-03-14','<b>CSV:</b> one line per record, values separated by commas. The first line names the columns. Simple, like an Excel sheet saved as text.'],
+ XML:['<Workers>\n  <Worker>\n    <Employee_ID>1001</Employee_ID>\n    <Name>Kiran</Name>\n    <Team>Web</Team>\n    <Location>Hyderabad</Location>\n    <Hire_Date>2025-07-01</Hire_Date>\n  </Worker>\n</Workers>','<b>XML:</b> every value sits between an opening tag <code>&lt;Name&gt;</code> and a closing tag <code>&lt;/Name&gt;</code>. Tags can hold other tags, like folders inside folders. Workday uses XML a lot.'],
+ JSON:['{\n  "workers": [\n    {\n      "Employee_ID": "1001",\n      "Name": "Kiran",\n      "Team": "Web",\n      "Location": "Hyderabad",\n      "Hire_Date": "2025-07-01"\n    }\n  ]\n}','<b>JSON:</b> names and values in curly brackets, lists in square brackets. Popular with modern web apps and REST APIs.']};
+ el.innerHTML='<div class="row">'+Object.keys(F).map((k,i)=>`<button data-k="${k}" class="${i?'':'on'}">${k}</button>`).join('')+'</div><pre class="code fade"></pre><div class="out"></div>';
+ const set=k=>{el.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===k));const p=el.querySelector('pre');p.textContent=F[k][0];p.classList.remove('fade');void p.offsetWidth;p.classList.add('fade');el.querySelector('.out').innerHTML=F[k][1]};
+ el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>set(b.dataset.k));set('CSV')},
+cd(el){const CD=[['Anu','New hire'],['Kiran','Address change'],['Rahul','Left the company'],['Sana','No change'],['Ravi','No change'],['Meera','No change']];
+ el.innerHTML='<div class="row"><button data-k="f">Full file</button><button data-k="c" class="on">Changes only</button></div><div class="tw t"></div>';
+ const set=f=>{el.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',(b.dataset.k==='f')===f));const r=f?CD:CD.filter(x=>x[1]!=='No change');el.querySelector('.t').innerHTML=`<table class="fade"><tr><th>Worker</th><th>This week</th></tr>${r.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('')}</table><p>${f?'<b>Full file:</b> everyone, changed or not. Used for the first send, or to double-check.':'<b>Changes only:</b> just the 3 who changed. Smaller and faster, what most vendors want each week.'}</p>`};
+ el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>set(b.dataset.k==='f'));set(false)},
+pf(el){el.innerHTML='<div class="row"><button data-k="p" class="on">PICOF sends</button><button data-k="e">PECI sends</button></div><div class="tw t"></div><div class="out"></div>';
+ const set=e=>{el.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',(b.dataset.k==='e')===e));el.querySelector('.t').innerHTML=e?'<table class="fade"><tr><th class="n">#</th><th>Change</th><th>Counts from</th><th>Typed on</th><th>Kind</th></tr><tr><td class="n">1</td><td>Salary ₹11 L → ₹12 L</td><td>1 Jan</td><td>1 Jan</td><td>Change</td></tr><tr><td class="n">2</td><td>Salary ₹12 L → ₹11.6 L</td><td>1 Jan</td><td>9 Jan</td><td>Correction</td></tr><tr><td class="n">3</td><td>New address</td><td>10 Jan</td><td>10 Jan</td><td>Change</td></tr></table>':'<table class="fade"><tr><th>Worker</th><th>Salary</th><th>Address</th><th>For period</th></tr><tr><td>Kiran</td><td>₹11.6 L</td><td>New address</td><td>1–15 Jan</td></tr></table>';
+  el.querySelector('.out').innerHTML=e?'<b>PECI</b> sends every change separately, in order, with its dates, and marks the correction.':'<b>PICOF</b> sends only the final result for the period. The vendor never sees the ₹12 L step.'};
+ el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>set(b.dataset.k==='e'));set(false)},
+xp(el){const XML='<Report_Data>\n  <Report_Entry>\n    <Employee_ID>1001</Employee_ID><Name>Kiran</Name><Team>Web</Team>\n    <Location>Hyderabad</Location><Salary>1100000</Salary><Status>Active</Status>\n  </Report_Entry>\n  <Report_Entry>\n    <Employee_ID>1002</Employee_ID><Name>Sana</Name><Team>Web</Team>\n    <Location>Hyderabad</Location><Salary>1900000</Salary><Status>Active</Status>\n  </Report_Entry>\n  <Report_Entry>\n    <Employee_ID>1003</Employee_ID><Name>Ravi</Name><Team>Platform</Team>\n    <Location>Bengaluru</Location><Salary>2100000</Salary><Status>Active</Status>\n  </Report_Entry>\n  <Report_Entry>\n    <Employee_ID>1008</Employee_ID><Name>Rahul</Name><Team>Web</Team>\n    <Location>Hyderabad</Location><Salary>1000000</Salary><Status>Terminated</Status>\n  </Report_Entry>\n</Report_Data>';
+ const P=[['//Name','every Name'],["//Report_Entry[Status='Active']/Name",'names of active workers'],['count(//Report_Entry)','how many workers'],['sum(//Salary)','total salary'],['//Report_Entry[Salary > 1500000]/Name','salary above ₹15 L'],["//Report_Entry[Team='Web'][1]/Name",'first person in Web']];
+ el.innerHTML=`<pre class="code"></pre><p style="margin:6px 0">Tap an example, or type your own:</p><div class="row ps">${P.map(p=>`<button data-x="${esc(p[0]).replace(/"/g,'&quot;')}">${p[1]}</button>`).join('')}</div><div class="row"><input type="text" class="in" style="flex:1;min-width:220px;font-family:ui-monospace,monospace" aria-label="XPath expression"><button class="pri go">Run</button></div><div class="out" aria-live="polite"></div>`;
+ el.querySelector('pre').textContent=XML;const doc=new DOMParser().parseFromString(XML,'application/xml'),inp=el.querySelector('.in'),out=el.querySelector('.out');
+ const run=()=>{try{const r=doc.evaluate(inp.value.trim(),doc,null,XPathResult.ANY_TYPE,null);let o;if(r.resultType===1)o=`Number: <b>${r.numberValue}</b>`;else if(r.resultType===2)o=`Text: <b>${esc(r.stringValue)}</b>`;else if(r.resultType===3)o=`Yes/no: <b>${r.booleanValue}</b>`;else{const a=[];let n;while((n=r.iterateNext()))a.push(n.nodeName+': '+n.textContent);o=a.length?`Found ${a.length}:<br>`+a.map(esc).join('<br>'):'Nothing found. Check spelling and capital letters.'}out.innerHTML=o}catch(e){out.textContent='Something in that XPath is not valid. Check brackets and quotes.'}};
+ el.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{inp.value=b.dataset.x;run()});el.querySelector('.go').onclick=run;inp.addEventListener('keydown',e=>{if(e.key==='Enter')run()});inp.value=P[1][0];run()},
+ts(el){const T={q0:['Did the integration run and show an error?','q1','q5'],q1:['Does the error mention access or permission?','f1','q2'],q2:['Does it say certain rows failed (loading data in)?','f2','q3'],q3:['Was the file made, but the vendor didn\'t get it?','f3','q4'],q4:['Is the data wrong: people missing, or wrong values?','f4','f5'],q5:['Did it run at all at the expected time?','f6','f7'],
+ f1:'Check the integration account\'s security group: does it have Get or Put on the data named in the error? Fix it, activate, and test again in a test tenant.',f2:'Read the message for each row. Fix the codes, dates or missing values in those rows and load only them again.',f3:'Check delivery: server address, folder, password or key, encryption key, and whether the vendor\'s server is working.',f4:'Run the source report with the same settings. Check filters, dates and change detection (the last successful run date).',f5:'Write down the event, the messages and the times, try to repeat it in a test tenant, then ask your lead or Workday support.',f6:'It ran but found nothing: no changes since the last run, or filters removed everyone. Check the run settings.',f7:'Check the schedule: is it switched on, is the time zone right, and is its owner still an active user? Start it by hand, then fix the schedule.'};
+ const go=(k,path=[])=>{const n=T[k];let h=path.map(p=>`<div style="color:var(--mut);font-size:.9rem">${esc(p)}</div>`).join('');
+  if(Array.isArray(n)){h+=`<p><b>${esc(n[0])}</b></p><div class="row"><button class="y">Yes</button><button class="n">No</button>${path.length?'<button class="r">Start over</button>':''}</div>`;el.innerHTML='<div class="card">'+h+'</div>';el.querySelector('.y').onclick=()=>go(n[1],[...path,n[0]+' Yes']);el.querySelector('.n').onclick=()=>go(n[2],[...path,n[0]+' No'])}
+  else{el.innerHTML='<div class="card">'+h+`<div class="out fade"><b>What to do:</b> ${esc(n)}</div><button class="r">Start over</button></div>`}
+  const r=el.querySelector('.r');if(r)r.onclick=()=>go('q0')};go('q0')},
+quiz(el,d){const box=el;const draw=()=>{let c=0,a=0;Q[d].forEach((q,i)=>{const v=st.quiz[d+'-'+i];if(v!==undefined){a++;if(v===q[2])c++}});box.innerHTML=`<p style="font-weight:700;color:var(--acc)">${a?`Score: ${c} of ${Q[d].length}`:`${Q[d].length} questions`}</p>`;
+ Q[d].forEach((q,i)=>{const k=d+'-'+i,v=st.quiz[k],div=document.createElement('div');div.className='q';div.innerHTML=`<b>${i+1}. ${q[0]}</b>`;q[1].forEach((o,j)=>{const b=document.createElement('button');b.textContent=o;if(v!==undefined){if(j===q[2])b.className='right';else if(j===v)b.className='wrong'}b.onclick=()=>{st.quiz[k]=j;save();draw()};div.append(b)});if(v!==undefined&&q[3])div.insertAdjacentHTML('beforeend',`<div class="out">${q[3]}</div>`);box.append(div)});
+ const r=document.createElement('button');r.textContent='Try again';r.onclick=()=>{Q[d].forEach((_,i)=>delete st.quiz[d+'-'+i]);save();draw()};box.append(r)};draw()},
+cap(el){const C=['Org chart: teams, managers, cost centers, staffing models','Job catalog for Engineering, HR and Sales','Hire and Change Job processes, with one condition','Security: roles, groups and three key rules','Pay: grades, grade profiles, plans and rules','Three reports: headcount by team, new joiners, a vendor feed','Four calculated fields used in those reports','List of integrations (EIB, connector, PECI, Studio) and why each','One XSLT that turns the sample XML into a CSV','Integration security: ISU, ISSG, data access, SFTP','Test plan: your tests, full-process tests, customer tests, payroll comparison','A five-minute talk explaining all of it'];
+ const draw=()=>{el.innerHTML='<div class="card">'+C.map((c,i)=>`<label class="task"><input type="checkbox" data-i="${i}" ${st.cap[i]?'checked':''}> ${c}</label>`).join('')+`<p>${C.filter((_,i)=>st.cap[i]).length} of ${C.length} done</p></div>`;el.querySelectorAll('[data-i]').forEach(c=>c.onchange=()=>{st.cap[c.dataset.i]=c.checked;save();draw()})};draw()}
+};
+
+/* ================= quiz sets ================= */
+const Q={
+w1:[["A team with a manager is a…",["Supervisory organization","Cost center","Job profile"],0,"It shows who reports to whom."],["Changes that should start next month are…",["Future-dated","Back-dated","Not allowed"],0,"The effective date is in the future."],["To add an extra approval only for high pay, use a…",["Condition rule","New tenant","Custom organization"],0,""],["A reusable job template is a…",["Position","Job profile","Worker"],1,"A position is one seat that uses it."],["In position management, before hiring you must…",["Create a position","Write a report","Change the release"],0,""],["The full recipe of a process is the definition. One run of it is an…",["Event","Instance field","Domain"],0,""]],
+w2:[["Access in Workday is given to…",["Security groups","Individual people","Job families"],0,""],["Arjun can see salaries only in Engineering because his group is…",["Constrained","Unconstrained","Inactive"],0,""],["Rule changes work only after you…",["Activate them","Log out","Wait a month"],0,""],["A pay range has a minimum, a maximum and a…",["Midpoint","Manager","Cost center"],0,""],["Different ranges for two cities use…",["Grade profiles","Two companies","Two tenants"],0,""]],
+fmock:[["Every supervisory organization must have a…",["Staffing model","Cost center","Matrix report"],0,""],["A finished hire was a mistake and must be undone. You…",["Correct it","Rescind it","Send it back"],1,"Rescind undoes a completed event."],["Roles are given to…",["Positions on teams","Job families","Locations"],0,"So they move with the seat."],["The legal employer is the…",["Company","Region","Custom organization"],0,""],["Making security changes work needs…",["Activation","A new release","A new report"],0,""],["Salary ₹11 L, midpoint ₹10 L. Compa-ratio is…",["1.10","0.91","11"],0,""],["Different pay ranges by city use…",["Grade profiles","Matrix reports","Integration maps"],0,""],["A report other systems call by web address is…",["RaaS","A composite report","A trending report"],0,""],["Rows grouped by team with counts is a…",["Matrix report","Simple report","Transposed report"],0,""],["'Is in probation?' (yes/no) is a…",["True/False Condition","Text Constant","Sum Related Instances"],0,""],["Reading the manager's email from a worker uses…",["Lookup Related Value","Substring Text","Format Date"],0,""],["A manager never got an approval. First look at the…",["Process history of the event","Job catalog","Release notes"],0,""]],
+tmock:[["Which tool has no built-in change detection?",["EIB","Core Connector","PECI"],0,""],["An integration account gets data access through…",["Its ISSG with Get or Put","A manager role","A job profile"],0,""],["Get_Workers sends big results in…",["Pages","Pay groups","Events"],0,""],["A vendor wants every change in order. Choose…",["PECI","PICOF","A simple report"],0,""],["Turning Hyderabad into HYD is done with…",["Integration maps","Grade profiles","Security groups"],0,""],["In XSLT, write a value with…",["xsl:value-of","xsl:if","xsl:sort"],0,""],["XSLT on Workday XML gives empty output. Most likely…",["Missing namespace prefix","Too many workers","Wrong browser"],0,""],["A report used by RaaS must be…",["Advanced and enabled as a web service","Matrix","Composite"],0,""],["Studio sends workers down different paths with a…",["route","splitter","aggregator"],0,""],["Studio expressions are written in…",["MVEL","SQL","Python"],0,""],["Files usually reach vendors by…",["SFTP","Printer","Inbox"],0,""],["Before changing production, you…",["Reproduce and test in a test tenant","Change everything at once","Turn off security"],0,""],["First place to look when an integration fails…",["The integration event","The org chart","The pay range"],0,""],["Inbound rows fail with 'invalid reference'. Fix the…",["Codes (IDs) in the file","Release","Compa-ratio"],0,""],["Support tickets after go-live are…",["AM","AD","DC"],0,""]]};
+
+/* ================= course content ================= */
+const LV=[
+{t:'Start from zero',d:'28 Dec, today',diff:1,why:'No Workday words yet. What HR is, why software helps, and what the cloud means.',ls:[
+{t:'What HR does',cards:[
+{h:'A company needs someone to look after its people',p:`NovaTech is a software company with 120 people. Someone must hire them, pay them, keep their records and help them grow. That team is <b>HR</b> (Human Resources).`,ex:`Your college office keeps every student's name, class, fees and marks. HR does the same for employees.`},
+{h:'The journey of one employee',p:`Watch what happens to Kiran from the day he joins to the day he leaves. Press <b>Play</b>, or <b>Next</b> to go one step at a time.`,s:'journey',words:[['HCM','Human Capital Management: managing a company\'s people'],['Hire to retire','the full journey of an employee']]},
+{h:'Quick check',q:["What does HR mainly look after?",["The company's people","The company's buildings","The company's website"],0,"HR looks after people, from hiring to leaving."]}]},
+{t:'Why companies use HR software',cards:[
+{h:'Life with Excel and email',p:`Imagine NovaTech keeps salaries in one Excel file, managers in another, and leave requests in email. Files go out of date. People see data they shouldn't. Nobody knows which copy is right.`},
+{h:'One system for everything',p:`HR software keeps all people data in <b>one place</b>. Everyone sees the same, current information, but only what they are allowed to see. Requests like leave or promotion move inside the system, step by step, with approvals.`,ex:`Like a bank app instead of a paper passbook: one correct balance, updated instantly, visible only to you.`},
+{h:'Workday is one such system',p:`Workday is used by many large companies. Its people part is <b>Workday HCM</b>. It also sends data to other systems, like the company that pays salaries.<br><br>Your bootcamp has two halves: <b>using</b> Workday (Levels 2–5) and <b>connecting</b> it to other systems (Levels 6–9).`},
+{h:'Quick check',q:["What is the main benefit of one HR system?",["Everyone uses the same, current data","Managers are not needed","Salaries become higher"],0,""]}]},
+{t:'What "cloud" means',cards:[
+{h:'Software you don\'t install',p:`Some software is installed on your laptop. <b>Cloud</b> software runs on the provider's computers, on the internet. You just open it in a browser or app.`,ex:`Gmail is cloud software. You never install Gmail; you just open it.`,words:[['Cloud','software that runs on the internet, not on your computer']]},
+{h:'Each company gets its own private space',p:`Thousands of companies use the same Workday software. Each company has its own private space called a <b>tenant</b>.`,ex:`An apartment building: everyone shares the building and the lift, but only you have the key to your flat.`,words:[['Tenant','a company\'s own private space in Workday']]},
+{h:'Watch it happen',p:`Watch a sign-in reach NovaTech's tenant, and see how updates reach everyone.`,s:'tenant'},
+{h:'Updates come to everyone',p:`Twice a year (around March and September), Workday adds new features for every company at the same time. Small fixes arrive every week. Nobody installs anything.<br><br>Companies also have extra <b>test tenants</b>, copies where they can try things safely before changing the real one (called <b>Production</b>).`,words:[['Production','the real, live tenant'],['Sandbox','a test copy of the tenant']]},
+{h:'Quick check',q:["A tenant is…",["A company's own private space in Workday","A person who rents Workday","A kind of report"],0,""]}]},
+{t:'Meet NovaTech',cards:[
+{h:'Your practice company',p:`You will meet these people in every lesson. Kiran is the new employee we follow.`,w:'people'},
+{h:'You are the consultant',p:`A <b>Workday consultant</b> sets up Workday for a company and keeps it running. There are two main kinds:`,ex:`<b>Functional consultant:</b> sets up the HR side: teams, jobs, approvals, pay, reports.<br><b>Integration consultant:</b> connects Workday to other systems.<br>Your bootcamp trains you in both.`},
+{h:'Quick check',q:["Who is the new employee we follow?",["Kiran","Priya","Dev"],0,""]}]}]},
+
+{t:'Workday\'s building blocks',d:'28–29 Dec',diff:1,why:'The basic pieces: workers, teams, dates and how Workday stores information.',ls:[
+{t:'Workers',cards:[
+{h:'Everyone who works is a worker',p:`In Workday, a person who works for the company is a <b>worker</b>. There are two kinds:<br>• <b>Employees</b>: on the company's payroll, like Kiran.<br>• <b>Contingent workers</b>: contractors or temporary staff, often from an agency.`,words:[['Worker','anyone who works for the company'],['Contingent worker','a contractor or temporary worker']]},
+{h:'The worker profile',p:`Each worker has a profile page: name, job, manager, team, location, pay, contact details and history.<br><br>What you see on it depends on who you are. Kiran's manager sees more than his colleague does. Level 4 explains why.`},
+{h:'Quick check',q:["A contractor from an agency is a…",["Contingent worker","Employee","Manager"],0,""]}]},
+{t:'Teams and managers',cards:[
+{h:'Who reports to whom',p:`Every company has teams, and every team has a manager. In Workday, a team with a manager is a <b>supervisory organization</b>. People often say "sup org".`,ex:`In college: department, then class, then section, each with a teacher in charge.`,words:[['Supervisory organization','a team with a manager']]},
+{h:'NovaTech\'s teams',p:`Click each team. Notice that teams sit inside bigger teams: Web is inside Engineering, which is inside NovaTech.`,w:'org'},
+{h:'Why it matters so much',p:`The supervisory organization decides a lot:<br>• who <b>approves</b> requests (Level 3)<br>• who can <b>see</b> whose data (Level 4)<br>• how <b>hiring</b> works (Level 3)<br><br>It is the backbone of Workday HCM.`},
+{h:'Quick check',q:["A supervisory organization is…",["A team with a manager","An office building","A salary range"],0,""]}]},
+{t:'Other ways to group people',cards:[
+{h:'One person, many groups',p:`Kiran belongs to his team, but also to a company, a city and a budget. Each group answers a different question.`,s:'orgs'},
+{h:'The groups in one table',p:`<div class="tw"><table><tr><th>Group</th><th>Answers</th></tr><tr><td><b>Supervisory organization</b></td><td>Who is my manager?</td></tr><tr><td>Company</td><td>Who legally employs me?</td></tr><tr><td>Cost center</td><td>Whose budget pays me?</td></tr><tr><td>Location</td><td>Where do I work?</td></tr><tr><td>Region</td><td>Which business area?</td></tr><tr><td>Custom organization</td><td>Any other grouping</td></tr></table></div>`,words:[['Cost center','the budget that pays a person'],['Company','the legal employer']]},
+{h:'Quick check',q:["Which group answers 'whose budget pays this person'?",["Supervisory organization","Cost center","Custom organization"],1,""]}]},
+{t:'Finding your way around',cards:[
+{h:'Search first',p:`The <b>search bar</b> at the top finds people, tasks and reports. Type a name, or the start of a task like "hire".<br><br>Tip: a short word before a colon narrows the search, for example <code>bp: time off</code> finds business processes. Type <code>?</code> to see the ones you can use.`},
+{h:'The menu next to everything',p:`Next to almost every item, like a worker or a team, there is a small button. It opens a menu of things you can do with that item. For Kiran: change his job, see his pay, view his team.<br><br>This menu is called <b>related actions</b>.`,words:[['Related actions','the menu of things you can do with an item']]},
+{h:'Tasks and reports',p:`A <b>task</b> changes something, like "Hire Employee".<br>A <b>report</b> only shows something, like "Workers in my team".<br><br>Your <b>inbox</b> shows things waiting for you, such as approvals.`,words:[['Task','something that changes data'],['Report','something that shows data']]},
+{h:'Quick check',q:["Which one changes data?",["A report","A task"],1,""]}]},
+{t:'Dates: when does a change count?',cards:[
+{h:'Two dates for every change',p:`Today is 29 December. Meera enters Kiran's promotion now, but it should start on 1 January.<br>• The day it starts counting is the <b>effective date</b>: 1 Jan.<br>• The day she typed it is the <b>entry date</b>: 29 Dec.`,words:[['Effective date','when a change starts to count'],['Entry date','when someone typed it in']]},
+{h:'Try three examples',p:`Tap each example and watch where the effective date lands compared with today.`,w:'dates'},
+{h:'Workday keeps history',p:`Because every change has an effective date, Workday keeps the full history. You can ask "What was Kiran's job on 1 November?" This matters a lot for payroll later (Level 7).`},
+{h:'Quick check',q:["On 10 Jan, HR enters a raise that should count from 1 Jan. The effective date is…",["1 Jan","10 Jan"],0,""]}]},
+{t:'How Workday stores information',cards:[
+{h:'Kinds, items and details',p:`Workday stores information as <b>business objects</b>. Simple version:<div class="tw"><table><tr><th>Word</th><th>Means</th><th>Example</th></tr><tr><td>Business object</td><td>A kind of thing</td><td>Worker</td></tr><tr><td>Instance</td><td>One real item of that kind</td><td>Kiran</td></tr><tr><td>Field</td><td>A detail about it</td><td>Hire date</td></tr></table></div>`,words:[['Business object','a kind of thing Workday stores'],['Instance','one real item'],['Field','one detail']]},
+{h:'Everything is linked',p:`Business objects are linked to each other. Watch how Workday finds Kiran's manager by following links.`,s:'object'},
+{h:'Why you should care',p:`Reports (Level 5) and integrations (Level 6) are built by following these links. If you understand the links, reports become easy.<br><br>If you know Java: a business object is like a class, an instance like an object, a field like a variable, and a link like a reference.`},
+{h:'Quick check',q:["Kiran is ___ of the Worker object.",["an instance","a field","a report"],0,""]}]}]},
+
+{t:'Getting work done',d:'30–31 Dec, revise 2–3 Jan',diff:2,why:'How changes move through approvals, and how jobs and seats are organized.',ls:[
+{t:'What a business process is',cards:[
+{h:'Every change follows steps',p:`In Workday, every important change moves through a <b>business process</b>: a set of steps, each done by the right person. Hiring, promotion, pay changes and leaving are all business processes.`,ex:`A college leave letter: you write it, the class teacher checks it, the head of department signs it, the office records it.`,words:[['Business process','a set of steps for a change, like Hire']]},
+{h:'Three basic step types',p:`<div class="tw"><table><tr><th>Step</th><th>What happens</th></tr><tr><td>Start (initiation)</td><td>Someone begins the process</td></tr><tr><td>Approval</td><td>Someone says yes or no</td></tr><tr><td>To Do</td><td>A reminder to do something outside Workday, like giving a laptop</td></tr></table></div>`,words:[['Approval','a step where someone says yes or no'],['To Do','a reminder step']]},
+{h:'Watch a hire',p:`Watch Kiran's hire move through each step. Each person sees their step in their Workday inbox.`,w:'bp',wa:'simple'},
+{h:'Quick check',q:["Which step is a reminder to do something outside Workday?",["To Do","Approval","Start"],0,""]}]},
+{t:'When things don\'t go straight',cards:[
+{h:'Extra steps only when needed',p:`Some steps should happen only sometimes. Rule: if pay is above ₹15 lakh, the HR head must also approve. This is a <b>condition rule</b>.`,words:[['Condition rule','a step that runs only when something is true']]},
+{h:'Try four situations',p:`Try each button. Notice what Send Back does, compared with Deny.`,w:'bp',wa:'full'},
+{h:'Words for fixing things',p:`<div class="tw"><table><tr><th>Word</th><th>Meaning</th></tr><tr><td>Send back</td><td>Return it for fixing; the same request continues</td></tr><tr><td>Deny</td><td>Stop it for good</td></tr><tr><td>Cancel</td><td>Stop one that is still in progress</td></tr><tr><td>Rescind</td><td>Undo one that is already finished</td></tr><tr><td>Correct</td><td>Change the data of a finished one</td></tr></table></div>`},
+{h:'Recipe and cooking',p:`The saved list of steps is the process <b>definition</b>. Each time it runs for a person, that run is an <b>event</b>. If an approval goes missing, consultants open the event's <b>process history</b> to see who did what and when.`,ex:`A recipe is written once (definition). Each time you cook it is one event.`,words:[['Definition','the saved recipe of steps'],['Event','one run of the process']]},
+{h:'Quick check',q:["Which one returns a request for fixing, so it can continue?",["Deny","Send back","Rescind"],1,""]}]},
+{t:'Jobs and the job catalog',cards:[
+{h:'One template for each job',p:`Many people do the same kind of job. Instead of describing it again for each person, Workday has a <b>job profile</b>: a template such as "Software Engineer", with its level and pay grade.`,words:[['Job profile','a template for a job']]},
+{h:'Boxes inside boxes',p:`Job profiles are grouped:<ul class="tree"><li><b>Job family group:</b> Technology<ul><li><b>Job family:</b> Software Development<ul><li><b>Job profiles:</b> Associate Software Engineer, Software Engineer, Senior Software Engineer</li></ul></li><li><b>Job family:</b> Quality<ul><li><b>Job profile:</b> Test Engineer</li></ul></li></ul></li></ul>All of this together is the <b>job catalog</b>.`,words:[['Job family','a group of related job profiles'],['Job catalog','all job profiles and their groups']]},
+{h:'From template to person',p:`Watch how the template becomes a real job for Kiran.`,s:'catalog'},
+{h:'Quick check',q:["Biggest to smallest:",["Job family group, job family, job profile","Job profile, job family, group","Job family, job profile, group"],0,""]}]},
+{t:'Positions and staffing models',cards:[
+{h:'A position is one seat',p:`A <b>position</b> is one seat in a team, like P-014 in Web. Kiran sits in it. If he leaves, the seat stays and someone new can fill it.`,words:[['Position','one seat in a team']]},
+{h:'Two ways to staff a team',p:`Every supervisory organization picks one <b>staffing model</b>:<div class="tw"><table><tr><th></th><th>Position management</th><th>Job management</th></tr><tr><td>Idea</td><td>Create each seat before hiring</td><td>Hire freely, within rules</td></tr><tr><td>Feels like</td><td>Cinema with numbered seats</td><td>Open ground with an entry rule</td></tr><tr><td>Good for</td><td>Strict budgets</td><td>Many similar, fast hires</td></tr></table></div>`,words:[['Staffing model','how a team hires: position or job management']]},
+{h:'Try both models',p:`Hire, let someone leave, and create seats. Compare the two models.`,w:'staff'},
+{h:'Three common changes',p:`<b>Hire:</b> someone joins.<br><b>Change Job:</b> promotion, transfer, new manager or city.<br><b>Termination:</b> someone leaves.<br><br>Each of these is a business process with its own steps.`},
+{h:'Quick check',q:["In position management, what must exist before a hire?",["An empty position","A report","A new tenant"],0,""]}]},
+{t:'Level 3 checkpoint',cards:[
+{h:'Check Levels 1–3',p:`Answer these to check you're ready. Get them all right before moving to Level 4; replay any lesson you're unsure about.`,w:'quiz',wa:'w1'},
+{h:'Mini project for 1–3 January',p:`On one page, design for NovaTech:<br>1. Org chart with a new QA team under Engineering.<br>2. Job catalog for Engineering and HR.<br>3. A staffing model for each team, with a reason.<br>4. The hire process with one condition.`,ex:`<b>Sample answer:</b> Engineering (Platform, Web, QA), HR and Sales under NovaTech. Technology → Software Development → SE levels; Corporate → HR → HR Associate, HR Manager. Engineering and HR use position management (fixed budget). Hire: HR starts → manager approves → HR head if above ₹15 L → IT To Do.`}]}]},
+
+{t:'Who can see what, and pay',d:'4–5 Jan',diff:3,why:'Security keeps data safe. Compensation decides pay. Both use what you learned in Levels 2 and 3.',ls:[
+{t:'Why security exists',cards:[
+{h:'Not everyone should see everything',p:`Kiran shouldn't see Meera's salary. Arjun should see his team's pay, but not HR's. <b>Security</b> decides who can see and do what.`},
+{h:'The golden rule',p:`In Workday, access is never given directly to a person. It is given to a <b>security group</b>. A person gets access by being in the group.`,ex:`Hostel keys: the warden gives the floor key to "floor monitors", not to a named student. Whoever is floor monitor this year has the key; when it changes, the key moves with the role.`,words:[['Security group','a set of users that rules give access to']]},
+{h:'Quick check',q:["Workday gives access to…",["Security groups","Individual people","Job profiles"],0,""]}]},
+{t:'Roles',cards:[
+{h:'Roles sit on teams',p:`A <b>role</b> is a responsibility on a team: "Manager of Web", "HR Partner of NovaTech". Roles are given to the <b>position</b>, so when someone leaves, the next person in that seat gets the role automatically.`,words:[['Role','a responsibility on a team, like Manager']]},
+{h:'Only for my teams',p:`The Manager group is <b>constrained</b>: Arjun's access works only for people in Engineering. <b>Unconstrained</b> means access to everyone.`,words:[['Constrained','access only within certain teams'],['Unconstrained','access to everyone']]},
+{h:'Watch the chain',p:`Watch how Workday decides that Arjun can see Kiran's salary.`,s:'sec'},
+{h:'Quick check',q:["Arjun can see Engineering salaries but not HR's, because his group is…",["Constrained","Unconstrained","Switched off"],0,""]}]},
+{t:'Two kinds of security rules',cards:[
+{h:'Rules about data: domains',p:`Related data and tasks are grouped into a <b>domain</b>, like "Worker Data: Compensation" for salary data. A <b>domain security policy</b> says which groups may:<br>• <b>View</b> or <b>Modify</b> it on screen and in reports<br>• <b>Get</b> or <b>Put</b> it through integrations (Level 6)`,ex:`A domain is like a locked cupboard holding related things. The policy is the list of who has the key.`,words:[['Domain','a group of related data and tasks with one security rule']]},
+{h:'Rules about processes',p:`A <b>business process security policy</b> says which groups may start, approve, view, cancel or undo each business process. For example: only Managers and HR Partners may start a Change Job.`},
+{h:'Changes wait until switched on',p:`When an admin edits these rules, the change waits in a "pending" state. It works only after someone runs <b>Activate Pending Security Policy Changes</b>.`},
+{h:'Quick check',q:["Get and Put permissions are for…",["Integrations","Screens","Approvals"],0,"View and Modify are for screens and reports."]}]},
+{t:'Try it: who can see what?',cards:[
+{h:'Security checker',p:`Pick a person, an action and a target, then press Check. Try Arjun looking at Meera, and Kiran looking at himself.`,w:'sec'},
+{h:'How admins check security',p:`<div class="tw"><table><tr><th>Report</th><th>Answers</th></tr><tr><td>View Security for Securable Item</td><td>Which domain protects this task or report?</td></tr><tr><td>View Security Groups for User</td><td>Which groups is this person in?</td></tr><tr><td>Start Proxy (test tenants only)</td><td>Act as another user to see what they see</td></tr></table></div>`},
+{h:'Quick check',q:["Someone can't see a report. First find…",["Which domain protects it, and which groups they are in","The job catalog","The release date"],0,""]}]},
+{t:'Pay ranges',cards:[
+{h:'A range for each level of job',p:`A <b>compensation grade</b> is a pay range for a level of job: a <b>minimum</b>, a <b>midpoint</b> and a <b>maximum</b>. Software Engineers in Hyderabad: ₹8 L to ₹14 L, middle ₹11 L.`,words:[['Compensation grade','a pay range: minimum, midpoint, maximum']]},
+{h:'Move the slider',p:`Change Kiran's salary and city. Watch where he falls in the range.`,w:'sal'},
+{h:'Compa-ratio, simply',p:`<b>Compa-ratio</b> = salary ÷ midpoint.<br>• 1.00: paid exactly at the middle<br>• below 1: below the middle<br>• above 1: above the middle<br><br>Example: ₹11 L ÷ ₹10 L = 1.10.`,words:[['Compa-ratio','salary divided by the midpoint']]},
+{h:'Quick check',q:["Salary ₹9 L, midpoint ₹10 L. Compa-ratio?",["0.90","1.10","9"],0,""]}]},
+{t:'Pay plans and rules',cards:[
+{h:'Pay is made of plans',p:`Each part of pay is a <b>compensation plan</b>:<div class="tw"><table><tr><th>Plan</th><th>Example</th></tr><tr><td>Salary</td><td>₹11 L a year</td></tr><tr><td>Hourly</td><td>Interns at ₹400 an hour</td></tr><tr><td>Allowance</td><td>Internet, ₹1,500 a month</td></tr><tr><td>Bonus</td><td>Yearly, target 10%</td></tr><tr><td>Merit</td><td>Yearly increase</td></tr></table></div>`,words:[['Compensation plan','one part of pay, like salary or bonus']]},
+{h:'Different cities, different ranges',p:`One grade can have different ranges for different places. Each is a <b>grade profile</b>. An <b>eligibility rule</b> picks the right one, and also decides who gets which plans.`,words:[['Grade profile','a different range for the same grade'],['Eligibility rule','decides who gets a plan or range']]},
+{h:'Watch pay being suggested',p:`Watch how Workday suggests Kiran's pay when he is hired in Bengaluru.`,s:'comp'},
+{h:'How pay changes later',p:`• <b>Hire</b> and <b>Change Job</b> include a pay step.<br>• <b>Request Compensation Change</b> handles a raise on its own.<br>• A yearly <b>compensation review</b> handles raises and bonuses for everyone at once.`},
+{h:'Quick check',q:["What picks the Bengaluru range for Kiran?",["An eligibility rule","His manager","A report"],0,""]}]},
+{t:'Level 4 checkpoint',cards:[{h:'Check Level 4',p:`Get these right before Level 5.`,w:'quiz',wa:'w2'}]}]},
+
+{t:'Getting answers from data',d:'6–8 Jan',diff:3,why:'Reports and calculated fields answer questions. Level 2\'s "objects and links" make this easy.',ls:[
+{t:'What a report is',cards:[
+{h:'A report answers a question',p:`A <b>report</b> answers a question with a table: "Who joined in the last 3 months?". You build it from:<br>• a <b>data source</b>: where the rows come from<br>• a <b>primary business object</b>: what one row is about, such as Worker<br>• <b>fields</b>: the columns<br>• <b>filters</b>: which rows to keep`,words:[['Data source','where a report\'s rows come from'],['Primary business object','what one report row is about'],['Filter','a rule that keeps only some rows']]},
+{h:'Build one',p:`Pick columns, filters and order. Then try "Count by team".`,w:'rep'},
+{h:'Quick check',q:["Which part of a report decides which rows to keep?",["Filters","Fields","Data source name"],0,""]}]},
+{t:'Kinds of reports',cards:[
+{h:'Report types',p:`<div class="tw"><table><tr><th>Type</th><th>Use it when</th></tr><tr><td>Simple</td><td>A quick list with basic filters</td></tr><tr><td>Advanced</td><td>You need linked data, prompts, calculated fields, or another system will use it. The most used type.</td></tr><tr><td>Matrix</td><td>Counting or adding up by rows and columns</td></tr><tr><td>Trending</td><td>Values over time, like headcount per month</td></tr><tr><td>Composite</td><td>Several matrix reports combined</td></tr></table></div>`},
+{h:'Same report, different results',p:`A report shows only what the person running it may see (Level 4). Arjun and Meera can run the same report and get different rows.`},
+{h:'Reports used by other systems',p:`An advanced report can be switched on as a <b>web service</b>, so another system can call it. This is <b>RaaS</b>.`,s:'raas',words:[['RaaS','Report as a Service: a report other systems can call']]},
+{h:'Quick check',q:["Headcount by team and city is best as a…",["Matrix report","Simple report","Trending report"],0,""]}]},
+{t:'Calculated fields: the easy ones',cards:[
+{h:'When the column you need doesn\'t exist',p:`"Full name", "months of service", "still on probation?" Workday doesn't store these directly. A <b>calculated field</b> makes a new value from existing fields, without code. You can use it in reports, rules and integrations.`,words:[['Calculated field','a new value made from other fields']]},
+{h:'Calculated field lab',p:`Choose a function and watch the inputs turn into a result.`,w:'cf',wa:'easy'},
+{h:'Quick check',q:["Joining first and last name uses…",["Concatenate Text","Date Difference","Arithmetic Calculation"],0,""]}]},
+{t:'Calculated fields: following links',cards:[
+{h:'Reaching linked information',p:`Remember the links from Level 2? Some calculated fields follow them:<br>• <b>Lookup Related Value</b>: follow one link and read a field (manager's email).<br>• <b>Extract Single Instance</b>: from a list, pick one (the hire event).<br>• <b>Count Related Instances</b>: count linked items (team size).<br>• <b>Evaluate Expression</b>: check rules in order and return a label.`},
+{h:'Calculated field lab, part 2',p:`Try each one.`,w:'cf',wa:'hard'},
+{h:'Joining calculated fields',p:`Real needs chain several fields. "Still on probation?":<br>1. <b>Increment Date</b>: hire date + 6 months<br>2. <b>True/False Condition</b>: is that date after today?`,ex:`Easiest to hardest: fields about the worker alone → following one link → working with lists of many linked items.`},
+{h:'Quick check',q:["Counting the active people in a team uses…",["Count Related Instances","Concatenate Text","Format Date"],0,""]}]},
+{t:'Mock functional test (8 Jan)',cards:[{h:'Functional assessment practice',p:`Covers Levels 1–5. Try without looking back. Aim for 10 out of 12.`,w:'quiz',wa:'fmock'}]}]},
+
+{t:'Talking to other systems',d:'8 and 11 Jan',diff:4,why:'The technical half starts here. First: what data looks like, then how it moves.',ls:[
+{t:'What an integration is',cards:[
+{h:'Workday isn\'t alone',p:`NovaTech also uses a payroll company, an insurance company and an IT tool. Each needs data from Workday. Moving data between systems automatically is an <b>integration</b>.`,ex:`Like a courier between two offices: it picks up a parcel (data) from one and delivers it to the other, on a schedule.`,words:[['Integration','automatic data movement between systems']]},
+{h:'In and out',p:`Watch the data move. <b>Outbound</b> means data leaves Workday. <b>Inbound</b> means data comes in.`,s:'hub',words:[['Outbound','data going out of Workday'],['Inbound','data coming into Workday']]},
+{h:'Quick check',q:["Workday sends new joiners to the payroll company. That is…",["Outbound","Inbound"],0,""]}]},
+{t:'What data looks like: CSV, XML, JSON',cards:[
+{h:'The same data, three ways',p:`Systems send data as text in an agreed format. Here is Kiran's data three ways. Tap each.`,w:'formats',words:[['CSV','values separated by commas'],['XML','values inside tags like <Name>'],['JSON','names and values in curly brackets']]},
+{h:'Reading XML',p:`XML is the most important format for Workday. Learn three ideas:<br>• <b>Element</b>: <code>&lt;Name&gt;Kiran&lt;/Name&gt;</code>, an opening tag, a value, and a closing tag.<br>• <b>Parent and child</b>: <code>&lt;Worker&gt;</code> holds <code>&lt;Name&gt;</code>, so Worker is the parent.<br>• <b>Root</b>: the one outer element that holds everything.`,ex:`Folders on your laptop: the Worker folder contains a Name file. XML is the same shape.`},
+{h:'Quick check',q:["In <Worker><Name>Kiran</Name></Worker>, which is the parent?",["Worker","Name","Kiran"],0,""]}]},
+{t:'APIs and web services',cards:[
+{h:'Asking politely, by the rules',p:`An <b>API</b> lets one program ask another for data, or send it, following fixed rules. A <b>web service</b> is an API reached over the internet.`,ex:`A restaurant waiter: you don't go into the kitchen. You order from the menu, and the waiter brings the food.`,words:[['API','fixed rules for programs to talk to each other']]},
+{h:'One call, step by step',p:`Watch an app ask Workday for Kiran's data.`,s:'api'},
+{h:'Three ways in',p:`<div class="tw"><table><tr><th>Way</th><th>Format</th><th>Example</th></tr><tr><td>SOAP web services</td><td>XML</td><td>Get_Workers, Hire_Employee</td></tr><tr><td>REST APIs</td><td>JSON</td><td>Modern apps</td></tr><tr><td>RaaS</td><td>XML, JSON, CSV</td><td>Your own report (Level 5)</td></tr></table></div>`},
+{h:'Quick check',q:["A web service that answers in XML with operations like Get_Workers is…",["SOAP","A matrix report","A tenant"],0,""]}]},
+{t:'Workday\'s integration toolbox',cards:[
+{h:'Four tools, easy to hard',p:`<div class="tw"><table><tr><th>Tool</th><th>Use when</th><th>Level</th></tr><tr><td><b>EIB</b></td><td>Simple sends and loads, no code</td><td>6</td></tr><tr><td><b>Connectors</b></td><td>Workday already has a ready-made template</td><td>7</td></tr><tr><td><b>Document Transformation</b></td><td>Reshaping XML into a vendor's format</td><td>8</td></tr><tr><td><b>Studio</b></td><td>Complex logic</td><td>8</td></tr></table></div>`,ex:`Like transport: walk (EIB) for short trips, a bus on a fixed route (connector), and your own car (Studio) when you need full control.`},
+{h:'Quick check',q:["Simple sends with no code use…",["EIB","Studio","XSLT"],0,""]}]},
+{t:'EIB: sending a file out',cards:[
+{h:'Three parts',p:`<b>EIB</b> (Enterprise Interface Builder) makes integrations without code. Every EIB has three parts: <b>get data</b>, <b>transform</b> (optional), <b>deliver</b>.`,words:[['EIB','Enterprise Interface Builder: no-code integrations']]},
+{h:'Watch an outbound EIB',p:`NovaTech sends the insurance company a weekly file.`,s:'eibout',words:[['SFTP','a secure way to send files to another server'],['Integration event','the record of one integration run']]},
+{h:'Quick check',q:["Where do you look first when an EIB run fails?",["The integration event","The org chart","The job catalog"],0,""]}]},
+{t:'EIB: loading data in',cards:[
+{h:'Many records at once',p:`An inbound EIB loads many records from a spreadsheet, like 40 campus hires starting on the same day. It's also how a company's old data is first loaded into Workday.`},
+{h:'Watch an inbound EIB',p:`Watch 40 new hires being loaded, with one row going wrong.`,s:'eibin'},
+{h:'Golden rules',p:`• Use Workday's exact codes (IDs) for teams, locations and positions.<br>• Always test in a test tenant first.<br>• Read the errors row by row, fix, load again.<br>• EIB has no change detection and no complex logic; for those, use connectors or Studio.`},
+{h:'Quick check',q:["A row fails because a location code doesn't exist. You…",["Fix the code in that row and load it again","Delete the tenant","Change the release"],0,""]}]}]},
+
+{t:'Ready-made connectors',d:'12–13 Jan',diff:4,why:'Workday\'s templates for common jobs, including payroll.',ls:[
+{t:'Connectors',cards:[
+{h:'Configure, don\'t build',p:`A <b>connector</b> is a ready-made integration template from Workday. You don't build the logic; you switch options on and off. <b>Core Connector: Worker</b> sends worker data.`,words:[['Connector','a ready-made integration template'],['Integration map','turns Workday values into vendor codes']]},
+{h:'Watch it work',p:``,s:'ccw'},
+{h:'Quick check',q:["Turning Hyderabad into HYD for a vendor uses…",["An integration map","A grade profile","A security group"],0,""]}]},
+{t:'Sending only what changed',cards:[
+{h:'Change detection',p:`Most vendors don't want all 120 workers every day, only those who changed. Workday keeps a log of every change, so a connector can send only what changed since its last <b>successful</b> run. This is <b>change detection</b>.`,words:[['Change detection','sending only what changed since the last successful run']]},
+{h:'Compare the two',p:`This week: Anu joined, Kiran changed address, Rahul left.`,w:'cd'},
+{h:'Why "successful" matters',p:`If Tuesday's run fails, Wednesday's run still starts from Monday, the last successful run. So no change is lost.`},
+{h:'Quick check',q:["Tuesday's run failed. Wednesday's run starts from…",["The last successful run","Tuesday","The hire date"],0,""]}]},
+{t:'Payroll done by another company',cards:[
+{h:'Why payroll needs a connector',p:`Many companies keep people data in Workday but pay salaries through an outside <b>payroll company</b>. Every pay period it needs to know: who joined, who left, whose pay or bank details changed.`},
+{h:'Watch the flow',p:``,s:'pay',words:[['Pay group','workers paid on the same schedule']]},
+{h:'Quick check',q:["Workers paid on the same schedule belong to the same…",["Pay group","Cost center","Job family"],0,""]}]},
+{t:'PICOF and PECI',cards:[
+{h:'Two payroll connectors',p:`• <b>PICOF</b> (Payroll Interface Common Output File): sends the <b>final result</b> for the period.<br>• <b>PECI</b> (Payroll Effective Change Interface): sends <b>every change</b>, in order, with dates.<br><br>PECI is newer and the one Workday recommends.`},
+{h:'See the difference',p:`Kiran in 1–15 Jan: (1) raise to ₹12 L from 1 Jan, (2) on 9 Jan HR corrects it to ₹11.6 L, still from 1 Jan, (3) new address from 10 Jan.`,w:'pf'},
+{h:'Quick check',q:["A vendor wants every change in order, with corrections marked. Choose…",["PECI","PICOF"],0,""]}]}]},
+
+{t:'Building your own',d:'14 Jan, study XSLT on 16 Jan',diff:5,why:'For needs no template covers: Studio, then XPath and XSLT to reshape data.',ls:[
+{t:'Studio: what and when',cards:[
+{h:'A tool for complex integrations',p:`<b>Workday Studio</b> is a desktop program (built on Eclipse) for integrations that EIB and connectors can't handle. You place components on a canvas, connect them, and deploy the result to a tenant.`,words:[['Studio','a desktop tool for complex integrations']]},
+{h:'Watch an assembly run',p:`Each box is a component. Watch a list of workers travel through.`,s:'studio'},
+{h:'Quick check',q:["Breaking one big list into one message per worker uses a…",["splitter","aggregator","route"],0,""]}]},
+{t:'Studio, the next step',cards:[
+{h:'Beyond a straight line',p:`Your bootcamp calls the next level "type 2"; check their slides for the exact meaning. It usually adds:<br>• <b>Paging</b>: reading results page by page until done<br>• <b>Split, route, join</b>: handling each worker differently<br>• <b>Inbound Studio</b>: reading a file and loading each row<br>• <b>Settings</b> (launch parameters, attributes) that admins can change without editing code`},
+{h:'Good habits',p:`• Log every failed record with a clear message.<br>• Split big data early.<br>• Keep paths and codes in settings, not inside the code.<br>• Use Studio only when simpler tools can't do the job.<br><br>Small expressions inside Studio steps are written in a language called <b>MVEL</b>.`},
+{h:'Quick check',q:["When should you choose Studio?",["When the logic is too complex for EIB or a connector","For every integration","To change security"],0,""]}]},
+{t:'XPath: pointing at data',cards:[
+{h:'Directions inside XML',p:`<b>XPath</b> is how you point at parts of XML, like a file path on your laptop. <code>//Name</code> means "every Name element". Square brackets add conditions: <code>//Report_Entry[Status='Active']</code>.`,words:[['XPath','a way to point at parts of XML']]},
+{h:'XPath playground',p:`Tap the examples, then try changing them.`,w:'xp'},
+{h:'Quick check',q:["Which XPath counts the workers?",["count(//Report_Entry)","//Name","sum(//Salary)"],0,""]}]},
+{t:'XSLT: reshaping XML',cards:[
+{h:'From Workday\'s shape to the vendor\'s',p:`Workday gives XML. A vendor wants CSV. <b>XSLT</b> is a language that reads XML and writes a new output, using XPath to find the data.`,words:[['XSLT','a language that turns XML into another format']]},
+{h:'Watch XSLT work',p:`Watch the output build up line by line.`,s:'xslt'},
+{h:'The code behind it',p:`<pre class="code">&lt;xsl:stylesheet version="2.0"
+    xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+    xmlns:wd="urn:com.workday.report/Worker_Feed"&gt;
+  &lt;xsl:output method="text"/&gt;
+  &lt;xsl:template match="/"&gt;
+    &lt;xsl:text&gt;ID,Name,Location&amp;#10;&lt;/xsl:text&gt;
+    &lt;xsl:for-each select="wd:Report_Data/wd:Report_Entry"&gt;
+      &lt;xsl:if test="wd:Status = 'Active'"&gt;
+        &lt;xsl:value-of select="concat(wd:Employee_ID, ',',
+            wd:Name, ',', wd:Location)"/&gt;
+        &lt;xsl:text&gt;&amp;#10;&lt;/xsl:text&gt;
+      &lt;/xsl:if&gt;
+    &lt;/xsl:for-each&gt;
+  &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;</pre><code>&amp;#10;</code> means a new line. <code>wd:</code> is Workday's <b>namespace</b> prefix: real Workday XML needs it on every element name.`},
+{h:'Quick check',q:["Which instruction repeats for each worker?",["xsl:for-each","xsl:value-of","xsl:output"],0,""]}]},
+{t:'Document Transformation and practice',cards:[
+{h:'XSLT inside Workday',p:`A <b>Document Transformation</b> integration takes the output of another integration, like a connector, and reshapes it with your XSLT (or with Workday's own formatting rules for text files). It usually runs right after the connector.`,words:[['Document Transformation','an integration that reshapes another one\'s output']]},
+{h:'Practice',p:`Write each one on paper first, then open the answer.
+<details><summary>1. Count active workers</summary><pre class="code">count(//Report_Entry[Status='Active'])</pre></details>
+<details><summary>2. Total salary of the Web team</summary><pre class="code">sum(//Report_Entry[Team='Web']/Salary)</pre></details>
+<details><summary>3. City codes: Hyderabad → HYD, Bengaluru → BLR</summary><pre class="code">&lt;xsl:choose&gt;
+  &lt;xsl:when test="wd:Location='Hyderabad'"&gt;HYD&lt;/xsl:when&gt;
+  &lt;xsl:when test="wd:Location='Bengaluru'"&gt;BLR&lt;/xsl:when&gt;
+  &lt;xsl:otherwise&gt;OTH&lt;/xsl:otherwise&gt;
+&lt;/xsl:choose&gt;</pre></details>
+<details><summary>4. Highest salary first</summary><pre class="code">&lt;xsl:sort select="wd:Salary" data-type="number" order="descending"/&gt;</pre></details>
+<details><summary>5. Name padded to 10 characters</summary><pre class="code">substring(concat(wd:Name, '          '), 1, 10)</pre></details>`},
+{h:'Quick check',q:["XSLT gives empty output on Workday XML. Most likely…",["The wd: namespace is missing","There are too many workers","The browser is old"],0,""]}]}]},
+
+{t:'Working like a professional',d:'19–20 Jan, study on 17 Jan',diff:5,why:'Keeping integrations safe and running, fixing problems, and how real projects work.',ls:[
+{t:'Securing integrations',cards:[
+{h:'An account for a program',p:`Integrations sign in as an <b>Integration System User (ISU)</b>, an account for a program, not a person. It sits in an <b>Integration System Security Group (ISSG)</b>, which gets <b>Get</b> or <b>Put</b> on only the data it needs (remember Level 4).`,words:[['ISU','Integration System User: an account for an integration'],['ISSG','the security group for integration accounts']]},
+{h:'Watch the setup',p:``,s:'isu'},
+{h:'Protecting files on the way',p:`• Send files by <b>SFTP</b> with keys or passwords.<br>• <b>Encrypt</b> files with the vendor's PGP public key, so only they can open them.<br>• Give only the access that is needed.`},
+{h:'Quick check',q:["An integration account should…",["Not be able to log in to the screens","Have full admin rights","Use someone's personal login"],0,""]}]},
+{t:'Scheduling and moving between tenants',cards:[
+{h:'Running on time',p:`Integrations run by hand or on a <b>schedule</b>: daily, weekly, or per pay period. A transformation can be chained to run right after its connector. Every run leaves an integration event; set alerts for failures.<br><br>Watch out: a schedule can stop if its owner leaves the company.`},
+{h:'Moving work between tenants',p:`Work is built in a test tenant, then moved to Production. Workday has migration tools for things like reports, calculated fields and processes. Studio integrations are deployed again.<br><br>After moving, reset anything that differs per tenant: server addresses, passwords, keys, email addresses.`},
+{h:'Quick check',q:["After moving an integration to Production, you must…",["Reset server addresses, passwords and keys","Delete the test tenant","Change all job profiles"],0,""]}]},
+{t:'Fixing a failed integration',cards:[
+{h:'Follow the questions',p:`Answer yes or no to find the next step.`,w:'ts'},
+{h:'Habits of a good support person',p:`• Reproduce the problem in a test tenant first.<br>• Write down the event, the time, the error and what you changed.<br>• Change one thing at a time.<br>• Explain what happened in simple words to the business.`},
+{h:'Quick check',q:["The error mentions a missing permission. Check…",["The ISU's security group access","The pay range","The job catalog"],0,""]}]},
+{t:'How Workday projects run',cards:[
+{h:'From start to support',p:``,s:'deliver'},
+{h:'Words you\'ll hear at work',p:`<div class="tw"><table><tr><th>Word</th><th>Meaning</th></tr><tr><td>Implementation</td><td>Setting up Workday for a new customer</td></tr><tr><td>DC</td><td>Data conversion: loading old data, in rounds</td></tr><tr><td>UAT</td><td>User acceptance testing: the customer tests</td></tr><tr><td>Parallel run</td><td>Running payroll in the old and new way and comparing</td></tr><tr><td>AMS</td><td>Support after go-live</td></tr><tr><td>AM</td><td>Maintenance: tickets and fixes</td></tr><tr><td>AD</td><td>Development: improvements and new builds</td></tr></table></div>`,words:[['AMS','Application Management Services: support after go-live'],['DC','data conversion']]},
+{h:'Quick check',q:["Handling support tickets after go-live is…",["AM","AD","DC"],0,""]}]},
+{t:'Final test and project',cards:[
+{h:'Mock technical test',p:`Covers Levels 6–9. Aim for 12 out of 15.`,w:'quiz',wa:'tmock'},
+{h:'Capstone: NovaTech goes live',p:`Put everything together as if presenting to NovaTech's leaders. Tick each part when done.`,w:'cap'},
+{h:'Explain it in one minute',p:`"Workday HCM holds people data in supervisory organizations, with jobs from a catalog and positions or jobs depending on the staffing model. Changes go through business processes with approvals. Security groups control access. Pay uses grades, plans and rules. Reports and calculated fields answer questions. Integrations move data out and in: EIB for simple cases, connectors like PECI for payroll, Studio for complex logic, and XSLT to reshape XML, all secured with an ISU."`}]}]}
+];
+
+/* ================= course engine ================= */
+const LESSONS=[];LV.forEach((lv,li)=>lv.ls.forEach((l,i)=>{l.id=`l${li+1}-${i+1}`;l.lv=li;l.i=i;LESSONS.push(l)}));
+const nextLesson=()=>LESSONS.find(l=>!st.done[l.id])||LESSONS[LESSONS.length-1];
+function home(){$('#lesson').hidden=true;$('#lesson').innerHTML='';$('#home').hidden=false;
+ const n=LESSONS.filter(l=>st.done[l.id]).length,nx=nextLesson();
+ $('#pf').style.width=(n/LESSONS.length*100)+'%';$('#pt').textContent=`${n} of ${LESSONS.length} lessons done`;
+ $('#cl').textContent=n?'Continue':'Start here';$('#ct').textContent=`Level ${nx.lv+1} · ${nx.t}`;$('#cgo').textContent=n?'Continue':'Start';$('#cgo').onclick=()=>open(nx.id);
+ $('#path').innerHTML=LV.map((lv,li)=>{const all=lv.ls.every(l=>st.done[l.id]),now=lv.ls.includes(nx)&&!all;
+  return `<div class="lvl ${all?'done':now?'now':''}"><div class="lnum">${all?'✓':li+1}</div><div class="lhead"><h2>Level ${li+1}: ${lv.t}</h2><div class="lmeta">${lv.d} · Difficulty <span class="diff" aria-label="${lv.diff} of 5">${[1,2,3,4,5].map(k=>`<i class="${k<=lv.diff?'f':''}"></i>`).join('')}</span></div><div class="lmeta">${lv.why}</div></div><div class="lessons">${lv.ls.map(l=>`<button data-l="${l.id}" class="${st.done[l.id]?'done':l===nx?'next':''}"><span class="ic">${st.done[l.id]?'✓':l.i+1}</span><span>${l.t}</span><span class="dt">${l.cards.length} screens</span></button>`).join('')}</div></div>`}).join('');
+ $$('#path [data-l]').forEach(b=>b.onclick=()=>open(b.dataset.l));
+ if(location.hash&&location.hash!=='#home')history.replaceState(null,'','#home')}
+function open(id,ci){const l=LESSONS.find(x=>x.id===id);if(!l)return home();ci=ci??(st.done[l.id]?0:(st.pos[id]||0));show(l,Math.min(ci,l.cards.length));if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);scrollTo(0,0)}
+function wordsView(){$('#home').hidden=true;const m=$('#lesson');m.hidden=false;const ws=[];LESSONS.forEach(l=>l.cards.forEach(c=>(c.words||[]).forEach(w=>ws.push([...w,l,st.done[l.id]]))));
+ m.innerHTML=`<div class="lbar"><button class="hb">← All lessons</button></div><h2 style="font-size:1.6rem">My words</h2><p>Words from lessons you've finished are shown first. Words from later lessons are faded.</p><input type="search" class="gq" placeholder="Search a word" aria-label="Search words"><div class="tw"><table class="gt"></table></div>`;
+ const draw=()=>{const q=m.querySelector('.gq').value.toLowerCase();m.querySelector('.gt').innerHTML='<tr><th>Word</th><th>Meaning</th><th>Lesson</th></tr>'+ws.filter(w=>(w[0]+w[1]).toLowerCase().includes(q)).sort((a,b)=>(b[3]?1:0)-(a[3]?1:0)).map(w=>`<tr style="${w[3]?'':'opacity:.5'}"><td><b>${esc(w[0])}</b></td><td>${esc(w[1])}</td><td>Level ${w[2].lv+1}</td></tr>`).join('')};
+ m.querySelector('.gq').addEventListener('input',draw);m.querySelector('.hb').onclick=home;draw();history.replaceState(null,'','#words');scrollTo(0,0)}
+$('#wordsBtn').onclick=wordsView;
+
+function show(l,ci){$('#home').hidden=true;const m=$('#lesson');m.hidden=false;m.querySelectorAll('.anim').forEach(h=>h._stop&&h._stop());
+ const lv=LV[l.lv],total=l.cards.length,end=ci>=total;st.pos[l.id]=Math.min(ci,total);
+ if(end&&!st.done[l.id]){st.done[l.id]=true}save();
+ let body;
+ if(end){const nx=LESSONS[LESSONS.indexOf(l)+1],ws=l.cards.flatMap(c=>c.words||[]),lvDone=lv.ls.every(x=>st.done[x.id]);
+  body=`<div class="lc"><h2>Lesson done</h2><p>${lvDone?`<b>You finished Level ${l.lv+1}: ${lv.t}.</b> `:''}${nx?`Next up: <b>${nx.t}</b>${nx.lv!==l.lv?` in Level ${nx.lv+1}, which is a little harder`:''}.`:'You have finished the whole course.'}</p>${ws.length?`<div class="words"><b class="k">Words you learned</b><dl>${ws.map(w=>`<dt>${esc(w[0])}:</dt> <dd>${esc(w[1])}</dd>`).join('')}</dl></div>`:''}</div><div class="lnav"><button class="bk">Back</button>${nx?`<button class="pri nl2">Next lesson →</button>`:'<button class="pri hb2">All lessons</button>'}</div>`}
+ else{const c=l.cards[ci],qk=l.id+'-'+ci,ans=st.ans[qk];
+  body=`<div class="lc"><h2>${c.h}</h2>${c.p?`<div>${c.p}</div>`:''}${c.ex?`<div class="ex"><b class="k">Everyday example</b>${c.ex}</div>`:''}${c.s?'<div class="S"></div>':''}${c.w?'<div class="Wd"></div>':''}`+
+  (c.q?`<div class="chk"><b class="k">Check yourself</b><p style="margin:4px 0 8px"><b>${esc(c.q[0])}</b></p>${c.q[1].map((o,j)=>`<button data-j="${j}" class="${ans===undefined?'':j===c.q[2]?'right':j===ans?'wrong':''}">${esc(o)}</button>`).join('')}${ans!==undefined?`<div class="out">${ans===c.q[2]?'<b>Correct.</b>':'<b>Not quite.</b> The right answer is highlighted.'} ${c.q[3]||''}</div>`:''}</div>`:'')+
+  (c.words?`<div class="words"><b class="k">New words</b><dl>${c.words.map(w=>`<dt>${esc(w[0])}:</dt> <dd>${esc(w[1])}</dd>`).join('')}</dl></div>`:'')+
+  `</div><div class="lnav"><button class="bk" ${ci===0?'disabled':''}>Back</button><button class="pri nx" ${c.q&&ans===undefined?'disabled':''}>${ci===total-1?'Finish lesson':'Next'}</button></div>`+(c.q&&ans===undefined?'<p style="color:var(--mut);font-size:.9rem;text-align:right">Answer the question to continue.</p>':'')}
+ m.innerHTML=`<div class="lbar"><button class="hb">← All lessons</button><span>Level ${l.lv+1} · Lesson ${l.i+1} of ${lv.ls.length}<br><b style="color:var(--ink)">${l.t}</b></span></div><div class="dots" aria-label="Screen ${Math.min(ci+1,total)} of ${total}">${l.cards.map((_,i)=>`<i class="${i<=ci?'f':''}"></i>`).join('')}</div><p class="ltitle">Level ${l.lv+1}: ${lv.t}</p>`+body;
+ m.querySelector('.hb').onclick=home;
+ const bk=m.querySelector('.bk');if(bk)bk.onclick=()=>show(l,ci-1);
+ const nx=m.querySelector('.nx');if(nx)nx.onclick=()=>{show(l,ci+1);scrollTo(0,0)};
+ const n2=m.querySelector('.nl2');if(n2)n2.onclick=()=>open(LESSONS[LESSONS.indexOf(l)+1].id,0);
+ const h2=m.querySelector('.hb2');if(h2)h2.onclick=home;
+ if(!end){const c=l.cards[ci];
+  m.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{st.ans[l.id+'-'+ci]=+b.dataset.j;save();show(l,ci)});
+  if(c.s){const h=scene(m.querySelector('.S'),SC[c.s]);if(!reduce)setTimeout(()=>h.isConnected&&h._play(),700)}
+  if(c.w){W[c.w](m.querySelector('.Wd'),c.wa);const a=m.querySelector('.Wd .anim');if(a&&!reduce)setTimeout(()=>a.isConnected&&a._play(),700)}}}
+function route(){const h=location.hash.slice(1);if(h==='words')wordsView();else if(LESSONS.some(l=>l.id===h))open(h);else home()}
+addEventListener('hashchange',route);
+addEventListener('keydown',e=>{if($('#lesson').hidden||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight'){const b=$('#lesson .nx:not([disabled])')||$('#lesson .nl2');b&&b.click()}if(e.key==='ArrowLeft'){const b=$('#lesson .bk:not([disabled])');b&&b.click()}});
+route();
+</script>
+</body>
+</html>
